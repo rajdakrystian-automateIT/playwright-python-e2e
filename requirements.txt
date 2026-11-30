@@ -1,0 +1,6 @@
+# Pinned for reproducible runs locally and in CI.
+playwright==1.65.2
+pytest==9.2.0
+pytest-playwright==0.10.0
+pytest-html==4.2.0
+ruff==0.17.6
