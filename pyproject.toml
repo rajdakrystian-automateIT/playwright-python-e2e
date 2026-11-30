@@ -12,6 +12,7 @@ pythonpath = ["."]
 markers = [
     "smoke: critical-path checks; fast feedback on every change",
     "regression: full functional coverage",
+    "ai: LLM chatbot tests (replay by default, no browser, no API calls)",
 ]
 # Failure artifacts: traces, videos and screenshots are kept ONLY for failed tests.
 addopts = [
@@ -20,6 +21,8 @@ addopts = [
     # exhausted 6 GB RAM and got the terminal OOM-killed. CI passes `-n auto` explicitly.
     # Use `-n 0` to debug serially.
     "-n", "2",
+    # DeepEval registers a pytest plugin for its own CLI; this suite does not use it.
+    "-p", "no:deepeval",
     "--strict-markers",
     "--strict-config",
     "--tracing=retain-on-failure",
