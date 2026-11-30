@@ -1,0 +1,11 @@
+label,browser,run,started_at_utc,wall_clock_s,tests,failed,exit
+baseline,chromium,1,2026-11-30T18:31:19Z,12.77,9,0,0
+baseline,chromium,2,2026-11-30T18:31:31Z,11.83,9,0,0
+baseline,chromium,3,2026-11-30T18:31:43Z,12.91,9,0,0
+baseline,chromium,4,2026-11-30T18:31:56Z,11.38,9,0,0
+baseline,chromium,5,2026-11-30T18:32:08Z,11.70,9,0,0
+baseline,firefox,1,2026-11-30T18:32:19Z,22.47,9,0,0
+baseline,firefox,2,2026-11-30T18:32:42Z,22.70,9,0,0
+baseline,firefox,3,2026-11-30T18:33:04Z,21.86,9,0,0
+baseline,firefox,4,2026-11-30T18:33:26Z,21.26,9,0,0
+baseline,firefox,5,2026-11-30T18:33:48Z,22.80,9,0,0
