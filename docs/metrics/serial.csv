@@ -1,0 +1,11 @@
+label,browser,run,started_at_utc,wall_clock_s,tests,failed,exit
+serial,chromium,1,2026-11-30T19:01:19Z,26.28,13,0,0
+serial,chromium,2,2026-11-30T19:01:46Z,27.33,13,0,0
+serial,chromium,3,2026-11-30T19:02:13Z,27.90,13,0,0
+serial,chromium,4,2026-11-30T19:02:41Z,26.55,13,0,0
+serial,chromium,5,2026-11-30T19:03:07Z,26.14,13,0,0
+serial,firefox,1,2026-11-30T19:03:34Z,38.12,13,0,0
+serial,firefox,2,2026-11-30T19:04:12Z,38.55,13,0,0
+serial,firefox,3,2026-11-30T19:04:50Z,35.08,13,0,0
+serial,firefox,4,2026-11-30T19:05:25Z,36.25,13,0,0
+serial,firefox,5,2026-11-30T19:06:02Z,37.59,13,0,0
