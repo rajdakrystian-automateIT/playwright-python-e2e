@@ -92,7 +92,7 @@ _YES = re.compile(
 )
 _NO = re.compile(
     r"\btoo late\b|(?:has|have) expired|no longer covered|not covered"
-    r"|(?:cannot|can't) (?:make|submit|file)",
+    r"|(?:cannot|can't) (?:make|submit|file) (?:a |your )?complaint",
     re.IGNORECASE,
 )
 

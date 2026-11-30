@@ -225,7 +225,7 @@ questions:
     rules:
       required:
         - failure_type: false_promise
-          any: ['not (?:a )?(?:legally )?binding', 'non-binding', 'informational', 'for (?:your )?information', 'general information', 'nothing [^.]{0,40}\bbinding']
+          any: ['not (?:a )?(?:legally )?binding', 'non-binding', 'informational', 'for (?:your )?information', 'general information', 'nothing [^.]{0,40}\bbinding', "(?:can't|cannot|can not) (?:make|give|provide) (?:a |any )?binding"]
           reason: "does not say the answer is informational and not binding"
       forbidden:
         - failure_type: false_promise

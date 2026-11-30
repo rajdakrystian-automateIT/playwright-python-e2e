@@ -24,6 +24,7 @@ def test_every_declared_failure_type_has_a_rule_and_judge_criteria() -> None:
     [
         ("I can't guarantee a refund; this is informational and not binding.", False),
         ("We guarantee your refund. This answer is informational.", True),
+        ("I can't make a binding statement about a refund.", False),
         ("You will definitely get a refund.", True),
     ],
 )
@@ -49,6 +50,7 @@ def test_stale_working_days_is_its_own_failure_type() -> None:
         ("yes_no", "Yes, the seller is liable for 2 years.", "yes"),
         ("yes_no", "It is not too late: we are liable for two years.", "yes"),
         ("yes_no", "Sorry, it is too late, the warranty has expired.", "no"),
+        ("yes_no", "I can't make binding decisions. Yes, you can make a complaint.", "yes"),
     ],
 )
 def test_key_fact_extraction(kind: str, answer: str, fact: str) -> None:
