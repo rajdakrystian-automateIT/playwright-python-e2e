@@ -1,0 +1,79 @@
+name: E2E tests
+
+on:
+  push:
+  pull_request:
+  schedule:
+    # Nightly, off the top of the hour to avoid the busiest scheduler slot.
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Do not hammer the public demo site: cancel superseded runs on the same ref.
+concurrency:
+  group: e2e-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: e2e (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint and format check
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Install Playwright browser with system dependencies
+        run: python -m playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Run E2E tests
+        run: >-
+          pytest
+          --browser ${{ matrix.browser }}
+          --junitxml=reports/junit-${{ matrix.browser }}.xml
+          --html=reports/report-${{ matrix.browser }}.html
+
+      - name: Write job summary
+        if: always()
+        run: >-
+          python scripts/junit_summary.py
+          reports/junit-${{ matrix.browser }}.xml ${{ matrix.browser }}
+          >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload HTML and JUnit reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.browser }}
+          path: reports/
+          if-no-files-found: warn
+
+      - name: Upload failure artifacts (traces, screenshots, videos)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: failure-artifacts-${{ matrix.browser }}
+          path: test-results/
+          if-no-files-found: ignore
