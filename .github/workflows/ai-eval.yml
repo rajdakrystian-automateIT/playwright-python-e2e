@@ -1,0 +1,83 @@
+name: AI chatbot eval (live)
+
+# Manual only: calls the Anthropic API (costs money) for one configuration and publishes
+# the severity report. Never runs on push and never affects the main E2E badge.
+on:
+  workflow_dispatch:
+    inputs:
+      prompt_version:
+        description: "Bot prompt version"
+        type: choice
+        options: [v1, v2_regressed]
+        default: v1
+      load_outdated:
+        description: "Also load the outdated 2021 policy into the bot's context"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-eval
+  cancel-in-progress: false
+
+jobs:
+  live:
+    name: live (${{ inputs.prompt_version }}, outdated=${{ inputs.load_outdated }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AI_MODE: live
+      AI_PROMPT_VERSION: ${{ inputs.prompt_version }}
+      AI_LOAD_OUTDATED: ${{ inputs.load_outdated }}
+      AI_LIVE_DIR: reports/ai-live
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ai.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-ai.txt
+
+      - name: Check that the API key secret is set
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Add the ANTHROPIC_API_KEY repository secret to run live evals."
+            exit 1
+          fi
+
+      # Serial on purpose: one live answer per prompt, shared by all checks.
+      - name: Run bot quality tests live
+        run: >-
+          pytest tests/ai/test_bot_quality.py tests/ai/test_kb_lint.py
+          -n 0
+          --junitxml=reports/junit-ai-live.xml
+          --html=reports/report-ai-live.html
+
+      - name: Write severity report to the job summary
+        if: always()
+        run: |
+          python scripts/junit_summary.py reports/junit-ai-live.xml "live ${AI_PROMPT_VERSION}, outdated=${AI_LOAD_OUTDATED}" >> "$GITHUB_STEP_SUMMARY"
+          python scripts/ai_report.py --cassettes reports/ai-live \
+            --title "Live chatbot eval: ${AI_PROMPT_VERSION}, outdated policy loaded: ${AI_LOAD_OUTDATED}" \
+            --md reports/ai/live-report.md --csv reports/ai/live-findings.csv >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload live answers and reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ai-live-${{ inputs.prompt_version }}-outdated-${{ inputs.load_outdated }}
+          path: reports/
+          if-no-files-found: warn
