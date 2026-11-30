@@ -12,8 +12,8 @@ class LoginPage(BasePage):
         self.page.get_by_test_id("password").fill(user.password)
         self.page.get_by_test_id("login-button").click()
 
-    def expect_loaded(self) -> None:
-        super().expect_loaded()
+    def expect_loaded(self, timeout: float | None = None) -> None:
+        super().expect_loaded(timeout)
         expect(self.page.get_by_test_id("login-button")).to_be_visible()
 
     def expect_error(self, message: str) -> None:

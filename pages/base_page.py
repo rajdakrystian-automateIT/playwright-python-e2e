@@ -31,10 +31,11 @@ class BasePage:
     def open(self) -> None:
         self.page.goto(self.PATH)
 
-    def expect_loaded(self) -> None:
-        expect(self.page).to_have_url(re.compile(re.escape(self.PATH) + r"$"))
+    def expect_loaded(self, timeout: float | None = None) -> None:
+        """``timeout`` (ms) overrides the default only where slowness is the expected case."""
+        expect(self.page).to_have_url(re.compile(re.escape(self.PATH) + r"$"), timeout=timeout)
         if self.TITLE is not None:
-            expect(self.page.get_by_test_id("title")).to_have_text(self.TITLE)
+            expect(self.page.get_by_test_id("title")).to_have_text(self.TITLE, timeout=timeout)
 
     def _product_card(self, product: Product) -> Locator:
         """The product row (inventory, cart and overview share the same markup)."""
