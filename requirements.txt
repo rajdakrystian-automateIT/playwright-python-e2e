@@ -3,4 +3,5 @@ playwright==1.65.2
 pytest==9.2.0
 pytest-playwright==0.10.0
 pytest-html==4.2.0
+pytest-randomly==5.1.0
 ruff==0.17.6

@@ -1,10 +1,12 @@
 """Shared fixtures.
 
-Authentication is performed through the UI once per browser per session; the resulting
-storage state (cookies + localStorage) is reused by every test that needs a logged-in
-user. Each test still gets a fresh, isolated browser context, so tests share no state.
+Authentication is performed through the UI once per browser per worker; only the
+resulting session cookie is reused by tests that need a logged-in user. Application
+state (the cart lives in localStorage) is deliberately NOT carried over, and every test
+gets a fresh browser context, so tests share no state and can run in any order.
 """
 
+import json
 import os
 from pathlib import Path
 
@@ -37,10 +39,14 @@ def auth_storage_state(
     browser_context_args: dict,
     tmp_path_factory: pytest.TempPathFactory,
 ) -> Path:
-    """Log in once per browser and persist the session for reuse.
+    """Log in once per browser and persist ONLY the authentication.
 
-    Note: the demo app's session cookie expires 10 minutes after login, which is far
-    longer than this suite runs. A much larger suite would need to refresh it.
+    ``context.storage_state()`` captures cookies *and* localStorage. The app keeps the
+    cart in localStorage, so reusing the full state would let cart contents leak into
+    every test seeded from it. We keep the cookies (the session) and drop all origins.
+
+    Note: the demo app's session cookie expires 10 minutes after login, far longer than
+    this suite runs. A much larger suite would need to refresh it.
     """
     state_file = tmp_path_factory.mktemp("auth") / f"{browser.browser_type.name}.json"
     context = browser.new_context(**browser_context_args)
@@ -50,9 +56,11 @@ def auth_storage_state(
         login_page.open()
         login_page.login(STANDARD_USER)
         InventoryPage(page).expect_loaded()
-        context.storage_state(path=state_file)
+        state = context.storage_state()
     finally:
         context.close()
+    auth_only = {"cookies": state["cookies"], "origins": []}
+    state_file.write_text(json.dumps(auth_only))
     return state_file
 
 
