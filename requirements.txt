@@ -3,5 +3,8 @@ playwright==1.65.2
 pytest==9.2.0
 pytest-playwright==0.10.0
 pytest-html==4.2.0
+pytest-xdist==3.8.0
 pytest-randomly==5.1.0
+pytest-repeat==0.9.4
+pytest-rerunfailures==16.7
 ruff==0.17.6

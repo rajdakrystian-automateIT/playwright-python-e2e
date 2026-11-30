@@ -48,10 +48,15 @@ jobs:
       - name: Install Playwright browser with system dependencies
         run: python -m playwright install --with-deps ${{ matrix.browser }}
 
+      # Failed tests get two more attempts so one network blip on the public demo site
+      # does not fail the build, but every rerun is listed as FLAKY in the job summary.
       - name: Run E2E tests
         run: >-
           pytest
+          -n auto
           --browser ${{ matrix.browser }}
+          --reruns 2
+          --flaky-report reports/flaky-${{ matrix.browser }}.json
           --junitxml=reports/junit-${{ matrix.browser }}.xml
           --html=reports/report-${{ matrix.browser }}.html
 
@@ -60,6 +65,7 @@ jobs:
         run: >-
           python scripts/junit_summary.py
           reports/junit-${{ matrix.browser }}.xml ${{ matrix.browser }}
+          --flaky reports/flaky-${{ matrix.browser }}.json
           >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload HTML and JUnit reports
@@ -77,3 +83,60 @@ jobs:
           name: failure-artifacts-${{ matrix.browser }}
           path: test-results/
           if-no-files-found: ignore
+
+  stability:
+    # Repeats the whole suite to measure per-test pass rate. Nightly and on demand only:
+    # it multiplies the load on the public demo site. No reruns here, so every failure counts.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    name: stability (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install Playwright browser with system dependencies
+        run: python -m playwright install --with-deps ${{ matrix.browser }}
+
+      # Failures are expected input for the pass-rate report, not a reason to stop here.
+      - name: Run suite repeatedly
+        continue-on-error: true
+        run: >-
+          pytest
+          -n auto
+          --browser ${{ matrix.browser }}
+          --count 5
+          --junitxml=reports/stability-${{ matrix.browser }}.xml
+          --html=reports/stability-${{ matrix.browser }}.html
+
+      - name: Pass-rate summary
+        if: always()
+        run: >-
+          python scripts/pass_rate.py
+          --label ${{ matrix.browser }}
+          --csv reports/pass-rate-${{ matrix.browser }}.csv
+          reports/stability-${{ matrix.browser }}.xml
+          >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload stability reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: stability-${{ matrix.browser }}
+          path: reports/
+          if-no-files-found: warn

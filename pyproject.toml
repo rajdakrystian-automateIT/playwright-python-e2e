@@ -16,6 +16,10 @@ markers = [
 # Failure artifacts: traces, videos and screenshots are kept ONLY for failed tests.
 addopts = [
     "-ra",
+    # Two workers locally: each one runs its own browser, and `-n auto` (8 on this laptop)
+    # exhausted 6 GB RAM and got the terminal OOM-killed. CI passes `-n auto` explicitly.
+    # Use `-n 0` to debug serially.
+    "-n", "2",
     "--strict-markers",
     "--strict-config",
     "--tracing=retain-on-failure",
