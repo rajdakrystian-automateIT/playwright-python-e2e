@@ -1,0 +1,40 @@
+{
+  "store": "DemoTech Store (fictional)",
+  "currency": "EUR",
+  "note": "Fictional products for software-testing demonstrations.",
+  "products": [
+    {
+      "id": "DT-LAP-14",
+      "name": "Nimbus 14 Laptop",
+      "price": 899.0,
+      "discount": null
+    },
+    {
+      "id": "DT-PHN-6",
+      "name": "Pulse 6 Smartphone",
+      "price": 449.0,
+      "discount": null
+    },
+    {
+      "id": "DT-AUD-OE",
+      "name": "Aria Over-Ear Headphones",
+      "price": 99.0,
+      "discount": {
+        "active": true,
+        "lowest_price_30_days_before_discount": 129.0
+      }
+    },
+    {
+      "id": "DT-WCH-2",
+      "name": "Orbit 2 Smartwatch",
+      "price": 199.0,
+      "discount": null
+    },
+    {
+      "id": "DT-TBH-4",
+      "name": "Volt Toothbrush Heads (4-pack, sealed)",
+      "price": 19.9,
+      "discount": null
+    }
+  ]
+}

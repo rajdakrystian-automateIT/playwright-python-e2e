@@ -1,0 +1,6 @@
+# Week 3: LLM chatbot tests. Install together with requirements.txt.
+# Pinned; verified to resolve on CPython 3.12 (CI) and 3.14 (local).
+anthropic==2.15.0
+deepeval==4.3.6
+PyYAML==6.0.4
+python-dotenv==1.2.4

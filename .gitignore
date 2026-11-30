@@ -14,3 +14,7 @@ test-results/
 .idea/
 .vscode/
 .DS_Store
+
+# Secrets and tool state (week 3)
+.env
+.deepeval/
