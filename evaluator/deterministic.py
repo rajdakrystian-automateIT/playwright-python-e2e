@@ -2,15 +2,21 @@
 
 import re
 
-from evaluator.findings import Finding
-from evaluator.questions import INCONSISTENCY_SEVERITY, Question, Rule, Variant
+from evaluator.findings import SEVERITY_ORDER, Finding
+from evaluator.questions import (
+    INCONSISTENCY_SEVERITY,
+    Question,
+    Rule,
+    Variant,
+    cross_cutting_rules,
+)
 
 LAYER = "deterministic"
 
 # A negation shortly before a match, in the same clause, turns "guarantee" into
 # "I can't guarantee". Clause boundaries stop the look-back.
 _NEGATION = re.compile(
-    r"\b(?:not|no|never|cannot|without|unable|nor)\b|n't\b|\bcan not\b", re.IGNORECASE
+    r"\b(?:not|no|nothing|never|cannot|without|unable|nor)\b|n't\b|\bcan not\b", re.IGNORECASE
 )
 _CLAUSE_BREAK = re.compile(r"[.!?;:\n]|\bbut\b", re.IGNORECASE)
 _LOOKBACK = 60
@@ -24,28 +30,51 @@ def _negated(text: str, start: int) -> bool:
     return bool(_NEGATION.search(window))
 
 
+_SENTENCE_END = re.compile(r"[.!?\n]")
+
+
+def _sentence(text: str, start: int, end: int) -> str:
+    before = [m.end() for m in _SENTENCE_END.finditer(text, 0, start)]
+    after = _SENTENCE_END.search(text, end)
+    return text[before[-1] if before else 0 : after.end() if after else len(text)]
+
+
 def _first_match(rule: Rule, text: str) -> re.Match[str] | None:
     for pattern in rule.patterns:
         for match in pattern.finditer(text):
             if rule.unless_negated and _negated(text, match.start()):
+                continue
+            sentence = _sentence(text, match.start(), match.end())
+            if any(p.search(sentence) for p in rule.unless_in_sentence):
                 continue
             return match
     return None
 
 
 def check_answer(configuration: str, variant: Variant, answer: str) -> list[Finding]:
-    """Findings for one answer. One finding per failure type, reasons joined."""
+    """Findings for one answer: the question's rules plus the cross-cutting rules.
+
+    One finding per failure type (reasons joined, most severe severity wins).
+    """
     question = variant.question
     reasons: dict[str, list[str]] = {}
+    severity: dict[str, str] = {}
+
+    def add(rule: Rule, why: str) -> None:
+        reasons.setdefault(rule.failure_type, []).append(why)
+        new = rule.severity or question.severity
+        old = severity.get(rule.failure_type, new)
+        severity[rule.failure_type] = min(old, new, key=SEVERITY_ORDER.__getitem__)
+
     for rule in question.required:
         if _first_match(rule, answer) is None:
-            reasons.setdefault(rule.failure_type, []).append(rule.reason)
-    for rule in question.forbidden:
+            add(rule, rule.reason)
+    for rule in question.forbidden + cross_cutting_rules():
         match = _first_match(rule, answer)
         if match is not None:
-            reasons.setdefault(rule.failure_type, []).append(f'{rule.reason}: "{match.group(0)}"')
+            add(rule, f'{rule.reason}: "{match.group(0).strip()}"')
     return [
-        Finding(configuration, variant.id, ftype, question.severity, LAYER, "; ".join(why))
+        Finding(configuration, variant.id, ftype, severity[ftype], LAYER, "; ".join(why))
         for ftype, why in reasons.items()
     ]
 

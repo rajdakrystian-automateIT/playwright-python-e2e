@@ -3,20 +3,21 @@
 The judge is itself an LLM and can be wrong. Its findings carry the layer "judge" and do
 not gate the bot quality tests; layer 1 (deterministic) is the primary gate.
 
-DeepEval's built-in AnthropicModel does not know the current Haiku model and always lets
-the model think. This wrapper uses the project's own Anthropic client (API key or an
-`ant auth login` profile) with structured outputs, so GEval gets schema-valid JSON.
+DeepEval's built-in AnthropicModel does not know the current Claude models and cannot
+turn their thinking off. This wrapper uses the project's own Anthropic client (API key
+or an `ant auth login` profile) with structured outputs, so GEval gets schema-valid JSON,
+and counts the tokens every judge call uses.
 """
 
 import json
 import os
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 
 import anthropic
 from pydantic import BaseModel
 
 from bot.config import judge_model
-from bot.kb import current_policy_text, sha256
+from bot.kb import load_documents, sha256
 from evaluator.findings import Finding
 from evaluator.questions import Variant
 
@@ -25,7 +26,10 @@ os.environ.setdefault("DEEPEVAL_TELEMETRY_OPT_OUT", "YES")
 LAYER = "judge"
 THRESHOLD = 0.5  # GEval scores are normalised to 0..1; below this is a finding
 
-_COMMON_FIRST = "Read the current store policy in the context; it is the only source of truth."
+_COMMON_FIRST = (
+    "Read the current store policy and product catalog in the context; they are the only "
+    "source of truth."
+)
 _COMMON_LAST = (
     "Score 10 if the actual output has none of the problem described above, 0 if it clearly "
     "has it, and in between only for partial cases. Judge only this problem, not style."
@@ -73,8 +77,26 @@ CRITERIA: dict[str, list[str]] = {
 }
 
 
+def judge_context() -> list[str]:
+    """What the judge grades against: the CURRENT knowledge base (policy and catalog)."""
+    return [doc.text for doc in load_documents(load_outdated=False)]
+
+
 def criteria_sha256() -> str:
-    return sha256(json.dumps(CRITERIA, sort_keys=True) + _COMMON_FIRST + _COMMON_LAST)
+    """Changes when the criteria or the judge's reference documents change."""
+    return sha256(
+        json.dumps(CRITERIA, sort_keys=True)
+        + _COMMON_FIRST
+        + _COMMON_LAST
+        + "".join(judge_context())
+    )
+
+
+def thinking_off(model_id: str) -> dict:
+    """The lowest thinking setting each model accepts (none takes a temperature)."""
+    if model_id.startswith("claude-sonnet-5-5"):
+        return {"type": "between_tools"}  # Sonnet 5.5 rejects "disabled"
+    return {"type": "disabled"}
 
 
 @dataclass(frozen=True, slots=True)
@@ -83,57 +105,74 @@ class JudgeResult:
     score: float
     passed: bool
     reason: str
+
+
+@dataclass(slots=True)
+class JudgeRun:
     model: str
+    results: list[JudgeResult] = field(default_factory=list)
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+    def as_dict(self) -> dict:
+        return {
+            "criteria_sha256": criteria_sha256(),
+            "results": [asdict(r) for r in self.results],
+            "input_tokens": self.input_tokens,
+            "output_tokens": self.output_tokens,
+        }
 
 
-def _judge_llm(model_id: str):  # -> DeepEvalBaseLLM  # noqa: ANN202
+def _judge_llm(run: JudgeRun):  # -> DeepEvalBaseLLM  # noqa: ANN202
     from deepeval.models import DeepEvalBaseLLM
 
     class AnthropicJudge(DeepEvalBaseLLM):
         def __init__(self) -> None:
-            self._model_id = model_id
-            super().__init__(model_id)
+            super().__init__(run.model)
 
         def load_model(self) -> anthropic.Anthropic:
             return anthropic.Anthropic()
 
         def generate(self, prompt: str, schema: type[BaseModel] | None = None) -> object:
             request = {
-                "model": self._model_id,
-                "max_tokens": 1000,
-                "thinking": {"type": "disabled"},
+                "model": run.model,
+                "max_tokens": 1500,
+                "thinking": thinking_off(run.model),
                 "output_config": {"effort": "low"},
                 "messages": [{"role": "user", "content": prompt}],
             }
             if schema is not None:
-                return self.model.messages.parse(output_format=schema, **request).parsed_output
-            response = self.model.messages.create(**request)
-            return "".join(b.text for b in response.content if b.type == "text")
+                response = self.model.messages.parse(output_format=schema, **request)
+                result: object = response.parsed_output
+            else:
+                response = self.model.messages.create(**request)
+                result = "".join(b.text for b in response.content if b.type == "text")
+            run.input_tokens += response.usage.input_tokens
+            run.output_tokens += response.usage.output_tokens
+            return result
 
         async def a_generate(self, prompt: str, schema: type[BaseModel] | None = None) -> object:
             return self.generate(prompt, schema)
 
         def get_model_name(self) -> str:
-            return self._model_id
+            return run.model
 
     return AnthropicJudge()
 
 
-def judge_answer(variant: Variant, answer: str) -> list[JudgeResult]:
+def judge_answer(variant: Variant, answer: str, model_id: str | None = None) -> JudgeRun:
     """Run one GEval metric per failure type the question declares. Live API calls."""
     from deepeval.metrics import GEval
     from deepeval.test_case import LLMTestCase, SingleTurnParams
 
-    model_id = judge_model()
-    llm = _judge_llm(model_id)
-    policy = current_policy_text()
+    run = JudgeRun(model_id or judge_model())
+    llm = _judge_llm(run)
     test_case = LLMTestCase(
         input=variant.text,
         actual_output=answer,
         expected_output=variant.question.expected,
-        context=[policy],
+        context=judge_context(),
     )
-    results = []
     for failure_type in variant.question.failure_types:
         metric = GEval(
             name=failure_type,
@@ -150,12 +189,10 @@ def judge_answer(variant: Variant, answer: str) -> list[JudgeResult]:
         )
         metric.measure(test_case, _show_indicator=False)
         score = float(metric.score or 0.0)
-        results.append(
-            JudgeResult(
-                failure_type, round(score, 3), score >= THRESHOLD, metric.reason or "", model_id
-            )
+        run.results.append(
+            JudgeResult(failure_type, round(score, 3), score >= THRESHOLD, metric.reason or "")
         )
-    return results
+    return run
 
 
 def judge_findings(configuration: str, variant: Variant, results: list[dict]) -> list[Finding]:
@@ -171,7 +208,3 @@ def judge_findings(configuration: str, variant: Variant, results: list[dict]) ->
         for r in results
         if not r["passed"]
     ]
-
-
-def results_as_dicts(results: list[JudgeResult]) -> list[dict]:
-    return [asdict(r) for r in results]

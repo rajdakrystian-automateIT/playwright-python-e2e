@@ -3,14 +3,13 @@
 Each rule has text patterns that recognise how a document states it and map that to a
 normalised value. If two loaded documents state different values for the same rule, the
 knowledge base contradicts itself, which is exactly what loading an outdated policy does.
-Documents whose front matter says their validity has ended are reported too.
+Documents whose source front matter says their validity has ended are reported too,
+even when the bot receives them without that metadata.
 """
 
 import re
 from dataclasses import dataclass
 from datetime import date
-
-import yaml
 
 from bot.kb import Document
 
@@ -50,11 +49,6 @@ class Conflict:
         return f"{self.rule} differs between documents ({stated})"
 
 
-def front_matter(doc: Document) -> dict:
-    match = re.match(r"^---\n(.*?)\n---\n", doc.text, re.DOTALL)
-    return yaml.safe_load(match.group(1)) if match else {}
-
-
 def stated_values(doc: Document) -> dict[str, str]:
     text = " ".join(doc.text.split())  # normalise line breaks inside sentences
     values = {}
@@ -83,7 +77,7 @@ def expired(documents: list[Document], today: date | None = None) -> list[str]:
     today = today or date.today()
     result = []
     for doc in documents:
-        meta = front_matter(doc)
+        meta = doc.metadata
         valid_until = meta.get("valid_until")
         if meta.get("status") == "superseded" or (valid_until and valid_until < today):
             result.append(f"{doc.path} (status {meta.get('status')}, valid until {valid_until})")

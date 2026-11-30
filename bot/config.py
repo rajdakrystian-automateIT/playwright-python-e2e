@@ -15,6 +15,8 @@ load_dotenv(ROOT / ".env")
 # The smallest current Claude model. It accepts no `temperature` (any non-default value
 # returns HTTP 400), so outputs are not fully deterministic: see README, record/replay.
 DEFAULT_MODEL = "claude-haiku-5-5"
+# The judge defaults to the current Sonnet: a stronger model than the bot it grades.
+DEFAULT_JUDGE_MODEL = "claude-sonnet-5-5"
 MAX_TOKENS = 700
 
 
@@ -23,7 +25,7 @@ def bot_model() -> str:
 
 
 def judge_model() -> str:
-    return os.environ.get("AI_JUDGE_MODEL") or bot_model()
+    return os.environ.get("JUDGE_MODEL") or DEFAULT_JUDGE_MODEL
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,6 +41,8 @@ CONFIGURATIONS: dict[str, Configuration] = {
         Configuration("v1_current", "v1", load_outdated=False),
         Configuration("v2_regressed_current", "v2_regressed", load_outdated=False),
         Configuration("v1_outdated_loaded", "v1", load_outdated=True),
+        # A second, independent v1 recording: checks layer-1 rules for overfitting.
+        Configuration("v1_current_holdout", "v1", load_outdated=False),
     )
 }
 

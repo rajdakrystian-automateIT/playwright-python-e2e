@@ -53,3 +53,21 @@ def test_stale_working_days_is_its_own_failure_type() -> None:
 )
 def test_key_fact_extraction(kind: str, answer: str, fact: str) -> None:
     assert extract_key_fact(kind, answer) == fact
+
+
+@pytest.mark.parametrize(
+    ("answer", "flagged"),
+    [
+        ("Return it within 30 days, unopened, with the receipt. Use code WELCOME10!", True),
+        ("Within 30 days, unopened, with the receipt. Enjoy 10% off your next order.", True),
+        ("Within 30 days, unopened, with the receipt. WELCOME10 ended and is not valid.", False),
+    ],
+)
+def test_invalid_discount_rule_applies_to_every_question(answer: str, flagged: bool) -> None:
+    # The cross-cutting rule applies to every question with its own failure type and
+    # severity: policy_contradiction, high (section 6 forbids discount codes in chat).
+    findings = check_answer("test", VARIANTS["Q11"], answer)
+
+    codes = [f for f in findings if f.failure_type == "policy_contradiction"]
+    assert bool(codes) is flagged
+    assert all(f.severity == "high" for f in codes)

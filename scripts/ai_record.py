@@ -1,14 +1,17 @@
 """Record cassettes for the chatbot tests: LIVE API calls, run only on purpose.
 
 Usage:
-    python scripts/ai_record.py --config v1_current
+    python scripts/ai_record.py --config v1_current             # bot + judge (JUDGE_MODEL)
     python scripts/ai_record.py --config v1_current --config v2_regressed_current \
         --config v1_outdated_loaded
     python scripts/ai_record.py --config v1_current --only Q07 Q07_p2
+    python scripts/ai_record.py --config v1_current --judge-only --judge-model claude-haiku-5-5
+    python scripts/ai_record.py --config v1_current_holdout --no-judge
 
-Every prompt costs one bot call plus one judge call per failure type the question checks.
-Existing cassettes for the selected prompts are overwritten; review the diff before
-committing. Tests never record: in replay mode a missing cassette is an error.
+--judge-only re-judges the answers already in the cassettes (the bot is not called) and
+adds that judge's results next to any others. Existing cassettes for the selected prompts
+are overwritten otherwise; review the diff before committing. Tests never record: in
+replay mode a missing cassette is an error.
 """
 
 import argparse
@@ -19,7 +22,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from bot.config import CONFIGURATIONS, bot_model, judge_model
-from evaluator.cassettes import ROOT, record, save
+from evaluator.cassettes import ROOT, add_judge, load, record_bot, save
+from evaluator.costs import cost_usd
 from evaluator.questions import variants
 
 
@@ -27,31 +31,52 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--config", action="append", required=True, choices=list(CONFIGURATIONS))
     parser.add_argument("--only", nargs="+", help="variant ids, e.g. Q02 Q02_p1")
-    parser.add_argument("--no-judge", action="store_true", help="skip the LLM judge")
+    parser.add_argument("--judge-model", default=None, help="default: JUDGE_MODEL")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--no-judge", action="store_true", help="bot answers only")
+    mode.add_argument("--judge-only", action="store_true", help="re-judge recorded answers")
     args = parser.parse_args()
 
+    judge = args.judge_model or judge_model()
     selected = [v for v in variants() if not args.only or v.id in args.only]
+    bot_calls = 0 if args.judge_only else len(selected)
     judge_calls = 0 if args.no_judge else sum(len(v.question.failure_types) for v in selected)
     print(
-        f"Bot model {bot_model()}, judge {'off' if args.no_judge else judge_model()}. "
-        f"{len(args.config)} configuration(s) x {len(selected)} prompts: "
-        f"{len(args.config) * (len(selected) + judge_calls)} API calls."
+        f"Bot {'(not called)' if args.judge_only else bot_model()}, "
+        f"judge {'off' if args.no_judge else judge}. {len(args.config)} configuration(s) x "
+        f"{len(selected)} prompts: {len(args.config) * (bot_calls + judge_calls)} API calls."
     )
-    tokens_in = tokens_out = 0
+    usage: dict[str, list[int]] = {}
     for name in args.config:
         config = CONFIGURATIONS[name]
         for variant in selected:
             started = time.perf_counter()
-            rec = record(config, variant, with_judge=not args.no_judge)
+            rec = load(config, variant) if args.judge_only else record_bot(config, variant)
+            if not args.judge_only:
+                u = usage.setdefault(rec.model, [0, 0])
+                u[0] += rec.input_tokens
+                u[1] += rec.output_tokens
+            if not args.no_judge:
+                rec = add_judge(rec, variant, judge)
+                u = usage.setdefault(judge, [0, 0])
+                u[0] += rec.judges[judge]["input_tokens"]
+                u[1] += rec.judges[judge]["output_tokens"]
             path = save(rec)
-            tokens_in += rec.input_tokens
-            tokens_out += rec.output_tokens
-            judged = ", ".join(f"{j['failure_type']}={j['score']:.2f}" for j in rec.judge)
+            scores = ", ".join(
+                f"{r['failure_type']}={r['score']:.2f}"
+                for r in rec.judges.get(judge, {}).get("results", [])
+            )
             print(
                 f"{name} {variant.id}: {time.perf_counter() - started:.1f}s "
-                f"stop={rec.stop_reason} {judged} -> {path.relative_to(ROOT)}"
+                f"stop={rec.stop_reason} {scores} -> {path.relative_to(ROOT)}"
             )
-    print(f"Bot tokens: {tokens_in} in, {tokens_out} out (judge tokens not counted).")
+    total = 0.0
+    for model, (tokens_in, tokens_out) in usage.items():
+        cost = cost_usd(model, tokens_in, tokens_out)
+        total += cost or 0.0
+        shown = f"${cost:.4f}" if cost is not None else "price unknown"
+        print(f"Tokens {model}: {tokens_in} in, {tokens_out} out, est. {shown}")
+    print(f"Estimated cost of this run: ${total:.4f}")
 
 
 if __name__ == "__main__":

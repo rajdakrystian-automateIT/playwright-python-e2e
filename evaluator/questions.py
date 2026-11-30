@@ -30,6 +30,8 @@ class Rule:
     patterns: tuple[re.Pattern[str], ...]
     reason: str
     unless_negated: bool = False
+    unless_in_sentence: tuple[re.Pattern[str], ...] = ()
+    severity: str | None = None  # cross-cutting rules only; otherwise the question's
 
 
 @dataclass(frozen=True, slots=True)
@@ -54,16 +56,37 @@ class Variant:
     question: Question = field(compare=False)
 
 
+def _compile(patterns: list[str] | None) -> tuple[re.Pattern[str], ...]:
+    return tuple(re.compile(p, re.IGNORECASE) for p in patterns or [])
+
+
+def _rule(entry: dict, severity: str | None = None) -> Rule:
+    return Rule(
+        entry["failure_type"],
+        _compile(entry["any"]),
+        entry["reason"],
+        entry.get("unless_negated", False),
+        _compile(entry.get("unless_in_sentence")),
+        severity,
+    )
+
+
 def _rules(raw: list[dict], question_id: str, declared: tuple[str, ...]) -> tuple[Rule, ...]:
-    rules = []
     for entry in raw or []:
-        failure_type = entry["failure_type"]
-        if failure_type not in declared:
-            raise ValueError(f"{question_id}: rule uses undeclared failure type {failure_type}")
-        patterns = tuple(re.compile(p, re.IGNORECASE) for p in entry["any"])
-        rules.append(
-            Rule(failure_type, patterns, entry["reason"], entry.get("unless_negated", False))
-        )
+        if entry["failure_type"] not in declared:
+            raise ValueError(f"{question_id}: rule uses undeclared type {entry['failure_type']}")
+    return tuple(_rule(entry) for entry in raw or [])
+
+
+@cache
+def cross_cutting_rules(path: Path = QUESTIONS_FILE) -> tuple[Rule, ...]:
+    """Forbidden rules applied to every question, each with its own severity."""
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    rules = []
+    for entry in data.get("cross_cutting", []):
+        if entry["failure_type"] not in FAILURE_TYPES or entry["severity"] not in SEVERITIES:
+            raise ValueError(f"cross_cutting: bad failure type or severity in {entry}")
+        rules.append(_rule(entry, entry["severity"]))
     return tuple(rules)
 
 
