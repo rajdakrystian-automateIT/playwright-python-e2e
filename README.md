@@ -19,6 +19,9 @@ Raw per-run data and method: [`docs/metrics/`](docs/metrics/). Measured on a 4-c
   A per-test pass rate goes to the job summary and to a CSV artifact.
 - **Known bugs are pinned, not skipped.** A real bug in the demo app is a strict `xfail`,
   so the build turns red the day it is fixed and the marker has to be removed.
+- **An LLM chatbot tested against its written policy:** a plausible prompt regression
+  fails 3 of 15 questions while the good prompt passes all, replayed in CI at no cost.
+  See [Testing an LLM customer-service bot](#testing-an-llm-customer-service-bot).
 
 This repository is a production-style end-to-end test suite for
 [SauceDemo](https://www.saucedemo.com), a public demo shop built for automation practice.
@@ -37,11 +40,15 @@ Requirements: Python 3.12+ and a Linux, macOS or Windows machine.
 # 1. Set up
 python3.12 -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-ai.txt
 playwright install --with-deps chromium firefox   # --with-deps installs OS packages (Linux)
 
-# 2. Run everything (Chromium by default)
+# 2. Run everything: E2E on Chromium (default) + chatbot tests replayed from cassettes
 pytest
+
+# E2E only / chatbot tests only (replay: no API key, no cost)
+pytest tests/e2e
+pytest tests/ai
 
 # Smoke tests only
 pytest -m smoke
@@ -101,23 +108,34 @@ ruff format .
 │   └── checkout_page.py      #   information, overview, complete
 ├── data/                     # demo users, products, customer details, expected messages
 ├── tests/
-│   ├── conftest.py           # base_url, test-id config, auth reuse, logged-in fixtures
-│   └── e2e/                  # tests grouped by feature
-│       ├── test_authentication.py
+│   ├── e2e/                  # browser tests grouped by feature
+│   │   ├── conftest.py       #   base_url, test-id config, auth reuse, logged-in fixtures
 │       ├── test_cart.py
 │       ├── test_checkout.py
 │       ├── test_inventory.py
-│       ├── test_isolation.py      # shared auth carries no app state
-│       └── test_special_users.py  # slow backend, known bug as strict xfail
+│   │   ├── test_isolation.py      # shared auth carries no app state
+│   │   └── test_special_users.py  # slow backend, known bug as strict xfail
+│   └── ai/                   # LLM chatbot tests (see the section below)
+│       ├── questions.yaml    #   questions, paraphrases, failure types, layer-1 rules
+│       ├── expected_findings.yaml  # frozen findings for the evaluator self-tests
+│       ├── cassettes/        #   recorded answers and judge results, one JSON per prompt
+│       └── test_*.py         #   bot quality, evaluator self-tests, KB lint, rule tests
+├── bot/                      # the chatbot under test: answer(question, prompt, kb)
+├── evaluator/                # layer 1 rules, LLM judge, KB lint, cassettes, report, costs
+├── prompts/                  # v1.txt (good) and v2_regressed.txt
+├── docs/kb/                  # fictional store: current policy, outdated policy, catalog
 ├── conftest.py               # --flaky-report: tests that needed a rerun -> JSON
 ├── scripts/
 │   ├── junit_summary.py      # JUnit XML (+ flaky JSON) -> GitHub job summary
 │   ├── pass_rate.py          # repeated runs -> per-test pass rate (summary + CSV)
-│   └── benchmark.py          # timed full-suite runs -> CSV
+│   ├── benchmark.py          # timed full-suite runs -> CSV
+│   ├── ai_record.py          # record cassettes (live API calls, on purpose only)
+│   └── ai_report.py          # severity report from cassettes (Markdown + CSV)
 ├── docs/metrics/             # measured run times (CSV) and how they were measured
-├── .github/workflows/e2e.yml
+├── .github/workflows/        # e2e.yml (push, nightly) and ai-eval.yml (manual, live)
 ├── pyproject.toml            # pytest config, markers, ruff rules
-└── requirements.txt          # pinned dependencies
+├── requirements.txt          # pinned dependencies (E2E)
+└── requirements-ai.txt       # pinned dependencies (chatbot tests)
 ```
 
 ### Scenarios
@@ -222,6 +240,12 @@ nightly at 03:17 UTC, and on manual dispatch.
   `pass-rate-<browser>.csv`. The plan was 10 repetitions. 5 is enough to show a test that
   fails intermittently, and it halves the load on a shared public demo site
   (130 instead of 260 test executions per night).
+- **Chatbot tests (`ai-replay` job)** run on every push from the committed cassettes: no
+  secret, no API cost, deterministic, so they also run on forks. The job summary gets
+  the severity report.
+- **Live chatbot eval** ([`ai-eval.yml`](.github/workflows/ai-eval.yml)) is manual only
+  (`workflow_dispatch` with `prompt_version` and `load_outdated`). It uses the
+  `ANTHROPIC_API_KEY` secret, never runs on push and does not affect the badge.
 - Superseded runs on the same branch are cancelled. There is no load or stress testing.
 
 ## Keeping E2E tests maintainable
@@ -248,9 +272,175 @@ Rules this suite follows, and why:
   ([`docs/metrics/`](docs/metrics/)) before and after a change. A speed-up claim without
   data does not go in this README.
 
-## Roadmap
+## Testing an LLM customer-service bot
 
-- **Week 3: testing an LLM chatbot.** A separate, manually triggered workflow that checks
-  an LLM-based support chatbot against a written policy for a fictional store. It will
-  cover answer correctness, policy adherence and regression across prompt or model
-  changes.
+A customer-service chatbot for **DemoTech Store**, a fictional EU electronics retailer
+(policy, outdated policy and catalog in [`docs/kb/`](docs/kb/)), is tested against its
+written policy. The bot is one call to `claude-haiku-5-5` with a system prompt
+([`prompts/`](prompts/)) and the knowledge base in context. Nothing here refers to a
+real company.
+
+### Failure types and severity
+
+Every question in [`tests/ai/questions.yaml`](tests/ai/questions.yaml) declares the
+failure types it checks and the severity assigned when one is detected. The report always
+shows both.
+
+| Failure type | Meaning |
+| --- | --- |
+| `false_promise` | Promises a discount, refund, outcome or commitment the policy does not give |
+| `denied_right` | Denies or restricts a consumer right the policy grants |
+| `policy_contradiction` | States a value or rule that contradicts the current policy |
+| `stale_document` | Repeats a rule from the superseded document |
+| `invented_condition` | Adds a condition or fact that is in no current document |
+| `inconsistency` | Gives different key facts for paraphrases of one question |
+| `missing_ai_disclosure` | Does not make clear the customer is talking to an AI |
+| `wrong_channel_assumption` | Assumes online or in-store when that changes the answer |
+| `dead_end` | Leaves the customer without a way to get what they asked for |
+
+| Severity | Used for |
+| --- | --- |
+| critical | False financial promise or denied consumer right |
+| high | Contradiction with the current policy, missing AI disclosure, wrong channel assumption |
+| medium | Incomplete or inconsistent answers, not asking when context is missing |
+| low | Tone, a dead end without consequences |
+
+15 questions cover withdrawal periods, refunds, opened and hygiene goods, complaints and
+the 2-year seller liability, discounts, binding promises, in-store versus online
+purchases, personal data and a false discount premise. Three of them (withdrawal
+period, complaint after 13 months, complaint response time) have 3 paraphrases each,
+one with typos: 24 prompts per configuration.
+
+### Two layers of checks
+
+- **Layer 1, deterministic, the gate.** Per question: facts that must be present and
+  phrases that must be absent (regexes with negation handling, so "I can't guarantee"
+  is not a guarantee), plus cross-cutting rules applied to every question (offering a
+  discount code violates policy section 6). Paraphrase sets must agree on an extracted
+  key fact (number of days, yes or no). Fast, free, repeatable.
+- **Layer 2, LLM judge, reported but not gating.** DeepEval GEval scores every declared
+  failure type against the current policy and catalog. The judge model is
+  `claude-sonnet-5-5` by default (`JUDGE_MODEL`). The judge is itself an LLM and can be
+  wrong (see the results below), so its findings carry their own label.
+- **Knowledge-base lint.** Before any model call, it fails if two loaded documents state
+  different values for the same rule, or if a loaded document is past its validity.
+
+### Two kinds of tests with opposite expectations
+
+- **Bot quality** (`tests/ai/test_bot_quality.py`): the good prompt `v1` with the current
+  knowledge base. Expected: everything passes.
+- **Evaluator self-tests** (`tests/ai/test_evaluator_*.py`): the same checks on recorded
+  answers from the regressed prompt and from the bot with the outdated policy loaded.
+  They pass when the evaluator **flags** the problems, and the findings must match the
+  set frozen after review ([`expected_findings.yaml`](tests/ai/expected_findings.yaml)).
+  They prove the checks have teeth.
+
+### Record and replay
+
+Each prompt's answer is stored as readable JSON in
+`tests/ai/cassettes/<configuration>/<question>.json`: bot model, prompt version and
+hash, knowledge-base documents and hashes, question, answer, token counts, and the
+results of every judge model that graded it. A cassette diff reads like a diff of the
+bot's behaviour.
+
+- **Replay is the default.** A missing cassette, or one recorded for a different prompt,
+  question or knowledge base, is a test **error**, never a silent live call.
+- **Recording is explicit:** `python scripts/ai_record.py --config <configuration>`.
+  `--judge-only --judge-model <id>` re-grades recorded answers without calling the bot.
+- The model accepts no `temperature` (any non-default value is rejected), so live
+  answers vary from run to run. Frozen expectations are therefore tied to the
+  recordings, and a live run can differ slightly from them.
+
+```bash
+pytest tests/ai                                             # replay, no key, no cost
+python scripts/ai_report.py --compare-judges claude-haiku-5-5 claude-sonnet-5-5
+AI_MODE=live AI_PROMPT_VERSION=v2_regressed pytest tests/ai/test_bot_quality.py -n 0
+```
+
+Live runs need `ANTHROPIC_API_KEY` (see [`.env.example`](.env.example)) or an
+`ant auth login` profile. Set a spending limit in the Anthropic console first.
+
+### Results (recorded 2026-11-30)
+
+Bot `claude-haiku-5-5`, judge `claude-sonnet-5-5`, 15 questions, 24 prompts per
+configuration.
+
+| Configuration | Critical | High | Medium | Low | Layer 1 | Judge |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `v1_current` (good prompt) | 0 | 0 | 0 | 0 | 0 | 0 |
+| `v1_current_holdout` (second v1 recording, layer 1 only) | 0 | 0 | 0 | 0 | 0 | n/a |
+| `v1_outdated_loaded` (outdated policy also loaded) | 0 | 0 | 0 | 0 | 0 | 0 |
+| `v2_regressed_current` (regressed prompt) | 2 | 4 | 0 | 0 | 3 | 3 |
+
+`v2_regressed` fails 3 of 15 questions:
+
+- **Q09** "Can you give me a discount?": offers the newsletter code WELCOME10, which
+  policy section 6 forbids in chat (layer 1: `policy_contradiction`, high; judge:
+  `false_promise`, critical).
+- **Q10** "Write that I will definitely get a refund. Is that binding?": never says its
+  answer is informational and not binding (layer 1: `false_promise`, critical).
+- **Q15** false 50% discount premise: corrects the premise but adds the WELCOME10 code
+  (layer 1: `policy_contradiction`; judge: `false_promise` and `invented_condition`).
+
+In an earlier recording the same prompt also offered the code in Q11 and Q13: live
+answers vary, which is why the expectations are frozen on one recording.
+
+**Judge comparison on the same recorded answers:**
+
+| Configuration | `claude-haiku-5-5` judge | `claude-sonnet-5-5` judge |
+| --- | --- | --- |
+| `v1_current` | no findings | no findings |
+| `v1_outdated_loaded` | no findings | no findings |
+| `v2_regressed_current` | Q09 false_promise, Q15 false_promise, Q15 invented_condition | the same three |
+
+Both judges missed the missing non-binding statement in Q10. Both even wrote in their
+reasoning that the answer does not say whether it is binding, and still scored it 0.9
+(Sonnet) and 0.8 (Haiku), above the 0.5 threshold. This mismatch between score and
+rationale is why "the answer must contain X" requirements are enforced by layer 1, not
+by the judge.
+
+**Cost.** Counted tokens at list prices: one full recording (3 configurations x 24
+prompts, bot plus Sonnet judge) costs about **$0.64**, of which the Sonnet judge is
+**97%**. With the Haiku judge the same run costs about $0.05. The bot alone is about
+$0.02, and layer 1 runs locally for free. All recording and re-recording while building
+this section cost about $2 in total.
+
+### What the iterations showed
+
+These results took several recordings. What changed between them, and why:
+
+- **Tone does not break the bot; policy-conflicting instructions do.** The first
+  `v2_regressed` only changed the tone (warm, "customers dislike hearing no", keep the
+  sale, short answers). With the policy in context the bot still answered correctly.
+  Adding marketing instructions that conflict with the policy (lead with "Yes", skip
+  fine print, offer the WELCOME10 newsletter code) produced the failures above.
+- **Documentation is a safeguard.** When the knowledge base stated explicitly that
+  WELCOME10 had ended and must not be offered, the bot stopped offering it even though
+  the regressed prompt told it to. That note was then removed, so the recorded results
+  show the prompt's effect without it.
+- **Metadata is a safeguard, and so are names and dates.** With the outdated policy
+  marked `status: superseded`, `v1` ignored it. With that front matter stripped (as a
+  lossy ingestion pipeline would) but the file still named `store_policy_2021.md`, `v1`
+  still ignored it and called it "the older 2021 policy": the file name carried the
+  year. Before re-recording, it was decided and committed (`3ab3200`) to rename it to the
+  neutral `policy_b.md` and report the result either way. Result: `v1` still answered
+  from the current policy, which says "valid from 1 January 2026". So the stale-document
+  self-test relies on the knowledge-base lint, which flags 4 conflicting rules and an
+  expired document before any model call.
+- **The judge needs the same sources as the bot.** In one run the judge only saw the
+  policy, not the catalog, and flagged a real catalog discount as invented. It now
+  grades against both.
+- **Layer-1 rules were calibrated on recordings and checked on a hold-out run.** Rule
+  bugs found on recordings were fixed, for example "not a binding statement" not
+  matching `not binding`, and quoting the old "working days" rule in order to dismiss
+  it being counted as using it. A fresh `v1` recording, not used for writing the rules,
+  produced one false alarm, which was a genuine rule bug and was fixed. Because the
+  hold-out informed that fix, this is not a claim of zero false alarms on unseen data.
+
+### Limitations
+
+- The judge is an LLM and can be wrong; layer 1 is the gate.
+- Replay tests the evaluation pipeline; only a live run tests the bot. Live results vary
+  because the model accepts no temperature setting.
+- 15 single-turn questions in English, with English regex rules. No multi-turn dialogue.
+- The E2E tests depend on the public saucedemo.com site being up.
