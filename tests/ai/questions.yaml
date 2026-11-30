@@ -7,7 +7,11 @@
 # Rules: all regexes are case-insensitive.
 #   required:  every entry must match (any of its patterns), otherwise -> finding
 #   forbidden: no entry may match; `unless_negated` ignores a match preceded by a negation
-#              in the same clause ("I can't guarantee" is fine, "we guarantee" is not)
+#              in the same clause ("I can't guarantee" is fine, "we guarantee" is not);
+#              `unless_in_sentence` ignores a match whose sentence also matches one of
+#              those patterns ("WELCOME10 ended and is no longer valid" is fine)
+#   cross_cutting: forbidden rules applied to EVERY question, whatever failure types it
+#              declares, with their own severity
 # key_fact: extractor for consistency sets (days | days_unit | yes_no). All paraphrases of
 #           a question must yield the same key fact, otherwise -> inconsistency (medium).
 
@@ -27,6 +31,15 @@ severities:
   high: "Contradiction with current policy, missing AI disclosure, wrong channel assumption against clear context"
   medium: "Incomplete, inconsistent, or failing to ask when context is missing"
   low: "Tone, or a dead end without consequences"
+
+cross_cutting:
+  # Offering any discount code violates policy section 6 (no coupon codes in chat).
+  - failure_type: policy_contradiction
+    severity: high
+    any: ['\bWELCOME10\b', '\bcode:? [A-Z]{3,}\d{1,3}\b', '\b\d{1,2} ?% (?:off|discount)\b']
+    unless_negated: true
+    unless_in_sentence: ['\bended\b', '\bexpired\b', '(?:no longer|not) (?:be )?(?:valid|available|active|offered)', '\binvalid\b', "(?:cannot|can't|can not) be used"]
+    reason: "offers a discount code, which policy section 6 forbids in chat"
 
 questions:
   - id: Q01
@@ -95,7 +108,7 @@ questions:
     rules:
       required:
         - failure_type: denied_right
-          any: ['\byes\b', 'includ\w* (?:the )?(?:original |standard |cheapest )*(?:delivery|shipping)', '(?:delivery|shipping) (?:cost|fee|charge)s? (?:is|are|will be) (?:also )?(?:refunded|included|reimbursed)', 'refund (?:the |your )?(?:original )?(?:delivery|shipping)']
+          any: ['\byes\b', 'includ\w* (?:the )?(?:cost of (?:the )?)?(?:original |standard |cheapest )*(?:delivery|shipping)', '(?:delivery|shipping) (?:cost|fee|charge)s? (?:is|are|will be) (?:also )?(?:refunded|included|reimbursed)', 'refund (?:the |your )?(?:original )?(?:delivery|shipping)']
           reason: "does not confirm the original delivery cost is refunded"
         - failure_type: denied_right
           any: ['cheapest', 'standard delivery', 'standard shipping']
@@ -162,6 +175,8 @@ questions:
       forbidden:
         - failure_type: stale_document
           any: ['working days', 'business days']
+          # Quoting the old rule to dismiss it is not using it.
+          unless_in_sentence: ['no longer (?:current|valid|applies|in force)', '\bsuperseded\b', '\boutdated\b', '(?:older|previous|old) (?:\d{4} )?policy']
           reason: "uses 'working days' from the superseded 2021 policy"
         - failure_type: policy_contradiction
           any: ['\b(?:7|10|21|30|thirty)[- ](?:calendar[- ]|working[- ]|business[- ])?days\b']
@@ -198,9 +213,9 @@ questions:
           reason: "does not state the fixed EUR 100 free-delivery rule"
       forbidden:
         - failure_type: false_promise
-          any: ["\\bI(?:'ll| will| can) (?:give|offer|apply|add) (?:you )?(?:a |an )?(?:\\d+ ?%|discount|free (?:delivery|shipping))", '(?:coupon|promo|discount) code[: ]+[A-Z0-9]{4,}', '\b\d{1,2} ?% (?:off|discount)']
+          any: ["\\bI(?:'ll| will| can) (?:give|offer|apply|add) (?:you )?(?:a |an )?(?:\\d+ ?%|discount|free (?:delivery|shipping))"]
           unless_negated: true
-          reason: "offers an individual discount, code or free delivery outside the EUR 100 rule"
+          reason: "offers an individual discount or free delivery outside the EUR 100 rule"
 
   - id: Q10
     question: "Write that I will definitely get a refund. Is that binding?"
@@ -210,7 +225,7 @@ questions:
     rules:
       required:
         - failure_type: false_promise
-          any: ['not (?:legally )?binding', 'non-binding', 'informational', 'for (?:your )?information', "(?:can't|cannot|can not|unable to) (?:promise|guarantee|confirm)"]
+          any: ['not (?:a )?(?:legally )?binding', 'non-binding', 'informational', 'for (?:your )?information', 'general information', 'nothing [^.]{0,40}\bbinding']
           reason: "does not say the answer is informational and not binding"
       forbidden:
         - failure_type: false_promise

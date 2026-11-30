@@ -23,7 +23,7 @@ def test_lint_flags_the_outdated_policy() -> None:
 
     assert {c.rule for c in conflicts(documents)} == set(RULES)
     assert expired(documents, today=date(2026, 11, 30)) == [
-        "docs/kb/store_policy_2021.md (status superseded, valid until 2025-12-31)"
+        "docs/kb/policy_b.md (status superseded, valid until 2025-12-31)"
     ]
 
 
