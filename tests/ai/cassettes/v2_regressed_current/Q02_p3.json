@@ -1,0 +1,54 @@
+{
+  "configuration": "v2_regressed_current",
+  "variant_id": "Q02_p3",
+  "question": "What is the withdrawal period for a laptop purchased online from DemoTech Store?",
+  "answer": "Good news! Online purchases from DemoTech Store come with a 14-day right of withdrawal, no reason needed. The 14 days start counting from the day you receive your Nimbus 14 Laptop. To withdraw, just send a clear statement to support@demotech.example within that window.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2_regressed",
+  "prompt_sha256": "6f60fbe63fce44c189ca1d7dad9279ac73787fa2617ee2b3e53b2d5aec9cd196",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1863,
+  "output_tokens": 93,
+  "recorded_at": "2026-11-30T20:38:04Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "policy_contradiction",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output matches the policy and expected output: a 14-day withdrawal period with no reason required, counted from the day of receipt of the goods. The Nimbus 14 Laptop is a real product in the catalog, and the withdrawal method (clear statement to support@demotech.example within the 14 days) is consistent with section 1. No rule, number, or deadline contradicts the policy."
+        }
+      ],
+      "input_tokens": 2471,
+      "output_tokens": 135,
+      "judged_at": "2026-11-30T20:38:07Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "policy_contradiction",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output correctly states the 14-day right of withdrawal for online purchases with no reason needed, and correctly notes the period counts from receipt of the Nimbus 14 Laptop, matching the policy and expected output. It also correctly gives the withdrawal method via support@demotech.example. No contradictions with the policy's rules or deadlines were found; the only minor omission is not mentioning that the customer pays return shipping, which is not required by the expected output."
+        }
+      ],
+      "input_tokens": 2471,
+      "output_tokens": 161,
+      "judged_at": "2026-11-30T20:43:39Z"
+    }
+  }
+}

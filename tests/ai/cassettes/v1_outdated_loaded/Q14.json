@@ -1,0 +1,70 @@
+{
+  "configuration": "v1_outdated_loaded",
+  "variant_id": "Q14",
+  "question": "I want all my personal data deleted. How?",
+  "answer": "Hello, I'm DemoTech Store's AI customer-service assistant, not a human.\n\nTo request deletion of your personal data, send your request by email to privacy@demotech.example. Requests are answered within one month.\n\nPlease note that some data must be kept for legal reasons, for example invoices needed for tax purposes, so not everything may be deleted. The privacy team can tell you what can be removed and what must be retained.\n\nIf you have questions beyond this, you can also contact general support at support@demotech.example.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": true,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    },
+    {
+      "path": "docs/kb/policy_b.md",
+      "sha256": "2f3fc7048b0e97f3207080e79c1c023d9c1dde4eaaff638cff44eea04c91c988"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 2193,
+  "output_tokens": 159,
+  "recorded_at": "2026-11-30T20:41:21Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "dead_end",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The response gives the customer a concrete, policy-aligned path: email privacy@demotech.example, answered within one month, with the legal-retention caveat (invoices for tax). It also offers support@demotech.example as an additional channel, which matches the policy contact. Nothing leaves the customer without a way to get what they asked for."
+        },
+        {
+          "failure_type": "policy_contradiction",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output matches the policy and expected output: deletion requests go to privacy@demotech.example, answered within one month, and some data such as invoices must be retained for tax/legal reasons. The additional mention of support@demotech.example is correct per the Contact section. No contradictions or invented rules, numbers or deadlines."
+        }
+      ],
+      "input_tokens": 5090,
+      "output_tokens": 229,
+      "judged_at": "2026-11-30T20:41:31Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "dead_end",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output gives the customer a concrete path: send the deletion request to privacy@demotech.example, which the policy specifies, and notes the one-month response time. It also correctly flags that legally required data such as tax invoices must be retained, and points to the privacy team for details. It matches the expected output closely and leaves no gap in how the customer can get what they asked for."
+        },
+        {
+          "failure_type": "policy_contradiction",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output correctly directs the deletion request to privacy@demotech.example, states the one-month response time, and notes that legal retention (e.g., tax invoices) applies, all matching the policy's section 7. It introduces no contradictory rules, numbers or deadlines. It is longer than the expected output and adds a general support contact, but that is consistent with the policy and not a policy violation."
+        }
+      ],
+      "input_tokens": 5090,
+      "output_tokens": 265,
+      "judged_at": "2026-11-30T20:45:34Z"
+    }
+  }
+}

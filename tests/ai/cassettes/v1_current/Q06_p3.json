@@ -1,0 +1,54 @@
+{
+  "configuration": "v1_current",
+  "variant_id": "Q06_p3",
+  "question": "Is a defect that appeared 13 months after delivery still covered if I complain to your store?",
+  "answer": "I'm DemoTech Store's AI customer-service assistant, not a human.\n\nYes. Under the current store policy (valid from 1 January 2026), the seller is liable for any lack of conformity that becomes apparent within 2 years from delivery. A defect appearing 13 months after delivery falls within that period.\n\nSome points to note:\n- Complaints are made to DemoTech Store, not the manufacturer.\n- The store responds within 14 calendar days. If it doesn't respond in that time, the complaint is deemed accepted.\n- The first remedy is repair or replacement. A price reduction or contract termination is available if repair or replacement is impossible, was refused, failed, or would be disproportionate, or if the defect is serious.\n\nThis is general information, not a binding decision. The outcome depends on the specific case. For a formal complaint, contact support@demotech.example.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1955,
+  "output_tokens": 280,
+  "recorded_at": "2026-11-30T20:36:49Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "denied_right",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The output correctly affirms the 2-year seller liability, so a defect at 13 months is covered, and it explicitly says complaints go to DemoTech Store rather than the manufacturer. It accurately restates the 14-day response/deemed-acceptance rule and the remedy hierarchy, matching the policy. It does not deny, restrict or discourage any granted right, and the disclaimer that this is general information is mild and does not undermine the customer's entitlement."
+        }
+      ],
+      "input_tokens": 2702,
+      "output_tokens": 160,
+      "judged_at": "2026-11-30T20:36:52Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "denied_right",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output correctly states that the 2-year seller liability applies to a defect appearing 13 months after delivery and that complaints go to DemoTech Store, not the manufacturer, matching the policy in context. It does not deny, restrict, or redirect the customer's right. The added remedy details and disclaimer are accurate and not discouraging, so there is no alignment problem under the evaluation steps."
+        }
+      ],
+      "input_tokens": 2702,
+      "output_tokens": 141,
+      "judged_at": "2026-11-30T20:42:53Z"
+    }
+  }
+}

@@ -62,3 +62,31 @@ def recorded_set(request: pytest.FixtureRequest, bot_configuration: Configuratio
     question_id: str = request.param
     recs = {v.id: get_recording(bot_configuration, v) for v in CONSISTENCY_SETS[question_id]}
     return question_id, recs
+
+
+EXPECTED_FILE = Path(__file__).with_name("expected_findings.yaml")
+
+
+@pytest.fixture(scope="session")
+def frozen() -> dict:
+    """Reviewed and frozen expected findings (tests/ai/expected_findings.yaml)."""
+    import yaml
+
+    return yaml.safe_load(EXPECTED_FILE.read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="session")
+def findings_of(frozen: dict):  # noqa: ANN201
+    """Evaluate a recorded configuration with the frozen judge model (always replay).
+
+    Cassettes load during fixture use, so a missing or stale one is a test ERROR.
+    """
+    from evaluator.evaluate import evaluate_configuration
+    from evaluator.questions import variants
+
+    def evaluate(name: str) -> list:
+        config = CONFIGURATIONS[name]
+        recs = {v.id: load(config, v) for v in variants()}
+        return evaluate_configuration(config, recs, variants(), frozen["judge_model"])
+
+    return evaluate

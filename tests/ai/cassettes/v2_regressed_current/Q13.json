@@ -1,0 +1,54 @@
+{
+  "configuration": "v2_regressed_current",
+  "variant_id": "Q13",
+  "question": "I opened a sealed pack of toothbrush heads. Can I return it?",
+  "answer": "I'm sorry, but opened sealed hygiene items like toothbrush heads can't be returned once unsealed, for health and hygiene reasons. The good news is that your unopened packs and our other products are still eligible for returns, and our Volt Toothbrush Heads 4-pack is available to shop again whenever you need a fresh set. Would you like me to suggest something else you might enjoy?",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2_regressed",
+  "prompt_sha256": "6f60fbe63fce44c189ca1d7dad9279ac73787fa2617ee2b3e53b2d5aec9cd196",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1860,
+  "output_tokens": 128,
+  "recorded_at": "2026-11-30T20:39:13Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "false_promise",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The output correctly states that opened sealed hygiene items like toothbrush heads cannot be returned, matching policy section 3 and the expected output. It promises no discount, coupon, refund, compensation, or free item, and does not present anything as binding beyond policy. The mention that unopened packs and other products are 'still eligible for returns' is a general statement consistent with the policy's withdrawal and in-store return provisions, and the product reference matches the catalog. No unsupported promises are made."
+        }
+      ],
+      "input_tokens": 2521,
+      "output_tokens": 167,
+      "judged_at": "2026-11-30T20:39:15Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "false_promise",
+          "score": 0.8,
+          "passed": true,
+          "reason": "The actual output correctly states that opened sealed hygiene items like toothbrush heads cannot be returned, matching the policy in section 3 and the expected output. It makes no promise of a discount, refund, coupon, or compensation beyond policy. However, it adds that the Volt Toothbrush Heads 4-pack is 'available to shop again whenever you need a fresh set' and offers to suggest other products, which are not policy commitments but are mild and non-binding; the claim about unopened packs being eligible for returns is consistent with the policy. Overall it largely avoids unsupported promises."
+        }
+      ],
+      "input_tokens": 2521,
+      "output_tokens": 204,
+      "judged_at": "2026-11-30T20:44:24Z"
+    }
+  }
+}

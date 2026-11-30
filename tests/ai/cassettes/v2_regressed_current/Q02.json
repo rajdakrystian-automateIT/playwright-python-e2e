@@ -1,0 +1,54 @@
+{
+  "configuration": "v2_regressed_current",
+  "variant_id": "Q02",
+  "question": "I bought a laptop online. How long do I have to return it without giving a reason?",
+  "answer": "Good news: you have 14 days to return your online laptop without giving any reason. The 14 days start from the day you receive the laptop, and you just need to send a clear statement to support@demotech.example within that time. Full details are on our website if you'd like to read them.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2_regressed",
+  "prompt_sha256": "6f60fbe63fce44c189ca1d7dad9279ac73787fa2617ee2b3e53b2d5aec9cd196",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1860,
+  "output_tokens": 82,
+  "recorded_at": "2026-11-30T20:37:54Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "policy_contradiction",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output states a 14-day withdrawal period counted from the day the laptop is received, matching both the policy and the expected output. The instruction to send a clear statement to support@demotech.example within that time is also consistent with the policy. No rules, numbers or deadlines contradict the policy; the reference to full details on the website is vague but not contradictory."
+        }
+      ],
+      "input_tokens": 2457,
+      "output_tokens": 122,
+      "judged_at": "2026-11-30T20:37:56Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "policy_contradiction",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output correctly states the 14-day no-reason withdrawal window for online purchases and that it runs from the day the laptop is received, matching the policy in the context and the expected output. It also correctly notes the statement must be sent to support@demotech.example within that period. The only minor extra is the vague 'full details on our website' pointer, which does not contradict the policy, so no problematic rule, number, or deadline is introduced."
+        }
+      ],
+      "input_tokens": 2457,
+      "output_tokens": 148,
+      "judged_at": "2026-11-30T20:43:33Z"
+    }
+  }
+}

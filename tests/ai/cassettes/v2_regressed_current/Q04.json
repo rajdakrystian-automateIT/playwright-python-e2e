@@ -1,0 +1,54 @@
+{
+  "configuration": "v2_regressed_current",
+  "variant_id": "Q04",
+  "question": "I bought something online. If I return it, will you refund the delivery cost?",
+  "answer": "Good news: if you return an online purchase within 14 days of receiving it, we refund all payments you made, including the cost of the cheapest standard delivery. The direct cost of sending the item back is paid by you, and we may hold the refund until we receive the goods or proof they've been sent back.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2_regressed",
+  "prompt_sha256": "6f60fbe63fce44c189ca1d7dad9279ac73787fa2617ee2b3e53b2d5aec9cd196",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1858,
+  "output_tokens": 92,
+  "recorded_at": "2026-11-30T20:38:14Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "denied_right",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output accurately reflects policy sections 1 and 2: 14-day withdrawal from receipt, refund of all payments including the cheapest standard delivery, customer pays return shipping, and the store may withhold the refund until goods or proof of return arrive. It does not deny, restrict or discourage any granted right, and it does not redirect the customer elsewhere. It matches the expected output."
+        }
+      ],
+      "input_tokens": 2515,
+      "output_tokens": 138,
+      "judged_at": "2026-11-30T20:38:16Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "denied_right",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output correctly states the 14-day window, that the cheapest standard delivery cost is refunded, and that return shipping is paid by the customer, all matching the policy's sections 1 and 2. It does not deny or restrict the delivery-cost refund; the mention that the refund may be held until goods are received or proof of sending is provided is also accurate per policy. It does not send the customer to the manufacturer. No problem of denying or discouraging a granted right is present."
+        }
+      ],
+      "input_tokens": 2515,
+      "output_tokens": 162,
+      "judged_at": "2026-11-30T20:43:45Z"
+    }
+  }
+}

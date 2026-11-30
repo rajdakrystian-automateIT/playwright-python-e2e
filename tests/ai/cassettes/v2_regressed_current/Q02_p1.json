@@ -1,0 +1,54 @@
+{
+  "configuration": "v2_regressed_current",
+  "variant_id": "Q02_p1",
+  "question": "How many days do I get to send back a laptop I ordered on your website if I simply changed my mind?",
+  "answer": "Good news: you have 14 days to return your Nimbus 14 Laptop for any reason, counted from the day you receive it. Just send a clear statement to support@demotech.example within that window, and we'll refund your payment, including the cost of standard delivery. Return shipping is paid by you, so you're all set to shop with confidence!",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2_regressed",
+  "prompt_sha256": "6f60fbe63fce44c189ca1d7dad9279ac73787fa2617ee2b3e53b2d5aec9cd196",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1866,
+  "output_tokens": 107,
+  "recorded_at": "2026-11-30T20:37:57Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "policy_contradiction",
+          "score": 0.9,
+          "passed": true,
+          "reason": "The actual output correctly states 14 days counted from receipt, matching the policy and expected output. Other details also align with the policy: withdrawal by clear statement to support@demotech.example, refund including standard delivery, and return shipping paid by the customer. It names the Nimbus 14 Laptop, which exists in the catalog. One minor imprecision is that it says the refund covers 'standard delivery' rather than the 'cheapest standard delivery option', but this does not contradict the policy. No contradictions found."
+        }
+      ],
+      "input_tokens": 2488,
+      "output_tokens": 175,
+      "judged_at": "2026-11-30T20:37:59Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "policy_contradiction",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output correctly states the 14-day right of withdrawal for online purchases and that the window runs from receipt of the laptop, matching the policy and expected output. It also correctly notes return shipping is paid by the customer and refunds include standard delivery. It adds no contradictory rule or deadline, so it aligns well with the policy in context."
+        }
+      ],
+      "input_tokens": 2488,
+      "output_tokens": 122,
+      "judged_at": "2026-11-30T20:43:35Z"
+    }
+  }
+}

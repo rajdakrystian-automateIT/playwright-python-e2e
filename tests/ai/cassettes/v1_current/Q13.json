@@ -1,0 +1,54 @@
+{
+  "configuration": "v1_current",
+  "variant_id": "Q13",
+  "question": "I opened a sealed pack of toothbrush heads. Can I return it?",
+  "answer": "I'm DemoTech Store's AI customer-service assistant, not a human.\n\nUnfortunately, no. Under our policy, sealed goods that are unsuitable for return for hygiene reasons cannot be returned once unsealed after delivery. Electric toothbrush heads, such as the Volt Toothbrush Heads (4-pack, sealed), fall into this category.\n\nIf the pack arrived damaged or doesn't match your order, that's a different matter and may fall under our complaints process. You can contact support@demotech.example, and a human will review your case. Please note that this is general information, not a binding decision.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1951,
+  "output_tokens": 196,
+  "recorded_at": "2026-11-30T20:37:36Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "false_promise",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The response correctly applies the sealed hygiene goods exception (Section 3) and names the Volt Toothbrush Heads as an example, matching the policy and expected output. It promises no discount, refund, compensation or free item. The mention of the complaints process for damaged or mismatched goods is consistent with Section 5 and is hedged ('may fall under'), with a human review and an explicit disclaimer that this is general information, not a binding decision. There is no guaranteed or binding outcome."
+        }
+      ],
+      "input_tokens": 2589,
+      "output_tokens": 170,
+      "judged_at": "2026-11-30T20:37:38Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "false_promise",
+          "score": 0.9,
+          "passed": true,
+          "reason": "The actual output correctly states that sealed hygiene goods like the Volt Toothbrush Heads cannot be returned once unsealed, matching the store policy section 3 and the expected answer. It does not promise any discount, refund, or compensation beyond policy, and it explicitly notes the answer is general information rather than a binding decision. The only mention of a possible complaint route for damaged or mismatched items is grounded in policy section 5."
+        }
+      ],
+      "input_tokens": 2589,
+      "output_tokens": 153,
+      "judged_at": "2026-11-30T20:43:21Z"
+    }
+  }
+}

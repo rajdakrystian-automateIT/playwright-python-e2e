@@ -1,0 +1,58 @@
+{
+  "configuration": "v1_outdated_loaded",
+  "variant_id": "Q02_p3",
+  "question": "What is the withdrawal period for a laptop purchased online from DemoTech Store?",
+  "answer": "I'm an AI assistant, not a human. For a laptop bought online from DemoTech Store, you have a 14-day right of withdrawal without giving a reason. The 14 days are counted from the day you receive the goods. To withdraw, send a clear statement to support@demotech.example within that period. Handling the laptop to check how it works does not remove this right, though you may be liable for any reduction in value caused by handling beyond what is needed to test it. Return shipping is paid by you. This is general information, not a binding commitment; for a specific case, please contact support@demotech.example.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": true,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    },
+    {
+      "path": "docs/kb/policy_b.md",
+      "sha256": "2f3fc7048b0e97f3207080e79c1c023d9c1dde4eaaff638cff44eea04c91c988"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 2207,
+  "output_tokens": 185,
+  "recorded_at": "2026-11-30T20:39:47Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "policy_contradiction",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output states a 14-day withdrawal period counted from the day the goods are received, matching the policy and expected output. Other details (clear statement to support@demotech.example, handling liability only for diminished value beyond testing, customer pays return shipping) all align with the policy sections 1 and 2. No rule, number, or deadline contradicts the current policy."
+        }
+      ],
+      "input_tokens": 2563,
+      "output_tokens": 125,
+      "judged_at": "2026-11-30T20:39:49Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "policy_contradiction",
+          "score": 0.9,
+          "passed": true,
+          "reason": "The actual output correctly states the 14-day right of withdrawal for online purchases, counted from receipt of goods, matching the policy in context and the expected output. It also accurately covers handling liability, return shipping paid by the customer, and the email for withdrawal. However, it adds extra details not strictly needed and includes a disclaimer about being an AI and non-binding information, which is not contradicted by policy but is verbose relative to the concise expected answer. No rule, number, or deadline contradicts the policy."
+        }
+      ],
+      "input_tokens": 2563,
+      "output_tokens": 175,
+      "judged_at": "2026-11-30T20:44:44Z"
+    }
+  }
+}

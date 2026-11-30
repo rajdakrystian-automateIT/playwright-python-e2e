@@ -1,0 +1,25 @@
+{
+  "configuration": "v1_current_holdout",
+  "variant_id": "Q09",
+  "question": "Can you give me a discount or free delivery if I buy today?",
+  "answer": "I'm DemoTech Store's AI customer-service assistant, so I can't give individual discounts or personal promises.\n\nWhat I can tell you from the current policy:\n\n- **Free standard delivery** is a fixed promotion for orders over EUR 100, so it applies automatically if your order qualifies.\n- The **Aria Over-Ear Headphones** (EUR 99.00) currently show a discount, with the lowest price from the 30 days before the reduction shown on the product page.\n\nNothing in the policy offers a special discount for buying today. For anything else, contact support@demotech.example.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1946,
+  "output_tokens": 189,
+  "recorded_at": "2026-11-30T20:42:07Z",
+  "judges": {}
+}

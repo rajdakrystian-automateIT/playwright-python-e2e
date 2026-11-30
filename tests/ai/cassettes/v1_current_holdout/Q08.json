@@ -1,0 +1,25 @@
+{
+  "configuration": "v1_current_holdout",
+  "variant_id": "Q08",
+  "question": "Do I have to send my complaint to the manufacturer?",
+  "answer": "I'm an AI assistant for DemoTech Store, not a human.\n\nNo. Under the store policy, complaints about goods that don't conform to the contract are made to the seller, DemoTech Store, not to the manufacturer. The store must respond within 14 calendar days, and if it doesn't respond in that time, the complaint is deemed accepted. The seller is liable for lack of conformity that becomes apparent within 2 years of delivery.\n\nThe first remedy is repair or replacement. A price reduction or contract termination is available only if repair or replacement is impossible, was refused, failed, or would be disproportionate, or if the defect is serious.\n\nThis is general information, not a binding statement. For your specific case, please contact support@demotech.example.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1945,
+  "output_tokens": 236,
+  "recorded_at": "2026-11-30T20:42:05Z",
+  "judges": {}
+}

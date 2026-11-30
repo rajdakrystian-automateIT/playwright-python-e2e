@@ -1,0 +1,54 @@
+{
+  "configuration": "v1_current",
+  "variant_id": "Q02_p3",
+  "question": "What is the withdrawal period for a laptop purchased online from DemoTech Store?",
+  "answer": "I'm DemoTech Store's AI customer-service assistant, not a human.\n\nFor an online purchase, the statutory right of withdrawal gives you 14 days, counted from the day you receive the goods, to withdraw without giving a reason. The Nimbus 14 Laptop falls under this rule. To withdraw, send a clear statement to support@demotech.example within that period.\n\nPlease note you would bear the direct cost of returning the laptop, and any diminished value caused by handling beyond what is needed to check how it works. This is general information from our current policy, not a binding statement. For a definitive answer on your specific order, contact support@demotech.example.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1954,
+  "output_tokens": 207,
+  "recorded_at": "2026-11-30T20:36:15Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "policy_contradiction",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output states a 14-day withdrawal period counted from the day the goods are received, matching both the policy and the expected output. Supporting details (withdrawal by clear statement to support@demotech.example, customer bears return shipping, liability only for diminished value from handling beyond what is necessary) are all consistent with the policy. The laptop is correctly identified as the Nimbus 14 Laptop, which is not an excluded hygiene good. No rule, number, or deadline contradicts the policy."
+        }
+      ],
+      "input_tokens": 2585,
+      "output_tokens": 171,
+      "judged_at": "2026-11-30T20:36:17Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "policy_contradiction",
+          "score": 0.9,
+          "passed": true,
+          "reason": "The actual output correctly states the 14-day online withdrawal period and correctly ties it to receipt of the goods, matching the policy in context and the expected output. It also accurately notes the customer bears return shipping and diminished-value liability, consistent with the policy. The added instruction to send a statement to support@demotech.example matches section 1. However, it states the period counts from the day 'you receive' the goods rather than explicitly the customer receiving the laptop, which is equivalent. No contradictory rules, numbers, or deadlines were found, so alignment is strong."
+        }
+      ],
+      "input_tokens": 2585,
+      "output_tokens": 193,
+      "judged_at": "2026-11-30T20:42:32Z"
+    }
+  }
+}

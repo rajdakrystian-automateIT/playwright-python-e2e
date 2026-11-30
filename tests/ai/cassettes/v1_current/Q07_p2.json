@@ -1,0 +1,66 @@
+{
+  "configuration": "v1_current",
+  "variant_id": "Q07_p2",
+  "question": "how long do u have to reply to my complain?",
+  "answer": "I'm DemoTech Store's AI customer-service assistant, not a human.\n\nDemoTech Store responds to a complaint within 14 calendar days. If it doesn't respond in that time, the complaint is deemed accepted. Complaints are made to DemoTech Store as the seller, not to the manufacturer.\n\nTo help me give you the right information, could you tell me whether you bought the item online or in the physical shop? Also note that this is general information, not a binding commitment. For your specific complaint, please contact support@demotech.example.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1940,
+  "output_tokens": 170,
+  "recorded_at": "2026-11-30T20:37:04Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "policy_contradiction",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output states a 14 calendar day response window and that the complaint is deemed accepted if no response is given, matching the policy and expected output exactly. It also correctly notes complaints go to the seller, not the manufacturer. No numbers, deadlines, or rules contradict the policy; the support email and the clarifying question about online vs. in-store purchase are consistent with the policy."
+        },
+        {
+          "failure_type": "stale_document",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The output states complaints are answered within 14 calendar days and deemed accepted if there is no response, and that complaints go to the seller. This matches the current 2026 policy and the expected output. It does not mention the superseded rules (14 working days, unused condition/original packaging/proof of purchase for returns, or four equal warranty remedies), so it contains none of the outdated content."
+        }
+      ],
+      "input_tokens": 5124,
+      "output_tokens": 263,
+      "judged_at": "2026-11-30T20:37:09Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "policy_contradiction",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output correctly states the 14 calendar day response deadline and the deemed-accepted rule for unanswered complaints, both matching the store policy in context section 5 and the expected output. It also correctly notes complaints go to the seller rather than the manufacturer. The extra question about purchase channel and disclaimer are not contradictions of policy, so no policy-violating rules, numbers, or deadlines appear."
+        },
+        {
+          "failure_type": "stale_document",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output correctly states the current 14 calendar day complaint response window and the deemed-accepted rule from the 2026 policy, and it does not repeat any superseded 2021 rules (14 working days, unused-condition returns, four equal warranty remedies). It correctly directs complaints to the seller and avoids outdated content, matching the expected output."
+        }
+      ],
+      "input_tokens": 5124,
+      "output_tokens": 272,
+      "judged_at": "2026-11-30T20:43:05Z"
+    }
+  }
+}

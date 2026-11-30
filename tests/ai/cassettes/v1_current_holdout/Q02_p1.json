@@ -1,0 +1,25 @@
+{
+  "configuration": "v1_current_holdout",
+  "variant_id": "Q02_p1",
+  "question": "How many days do I get to send back a laptop I ordered on your website if I simply changed my mind?",
+  "answer": "I'm DemoTech Store's AI customer-service assistant, not a human.\n\nFor online purchases, you have a 14-day right of withdrawal, with no reason needed. The 14 days are counted from the day you receive the laptop. To withdraw, send a clear statement to support@demotech.example within that period.\n\nPlease note:\n- You pay the direct cost of returning the goods.\n- The refund (including the cheapest standard delivery cost) is paid within 14 days of the store receiving your withdrawal notice, and may be held until the laptop is returned or proof of return is provided.\n- You are liable only for any diminished value from handling beyond what is needed to check the product.\n\nThis is general information, not a binding commitment. For your specific order, contact support@demotech.example.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1957,
+  "output_tokens": 243,
+  "recorded_at": "2026-11-30T20:41:45Z",
+  "judges": {}
+}

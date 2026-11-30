@@ -1,0 +1,54 @@
+{
+  "configuration": "v1_current",
+  "variant_id": "Q06",
+  "question": "My phone stopped working after 13 months. Can I make a complaint to you?",
+  "answer": "I'm an AI assistant for DemoTech Store, not a human. I can explain our policy, though I can't make binding decisions.\n\nYes, you can make a complaint about a product that doesn't conform to the contract. Under our policy:\n\n- Complaints are made to DemoTech Store as the seller, not to the manufacturer.\n- The seller is liable for lack of conformity that appears within 2 years of delivery, so a phone failing at 13 months is within that period.\n- We respond within 14 calendar days. If we don't respond in that time, the complaint is deemed accepted.\n- The first remedy is repair or replacement. A price reduction or contract termination may apply if repair or replacement is impossible, refused, failed, or disproportionate, or if the defect is serious.\n\nTo help me point you correctly, could you tell me whether you bought the phone online or in our physical shop? The rules for returns differ. For the complaint itself, please send details to support@demotech.example. The outcome isn't guaranteed by this chat.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1951,
+  "output_tokens": 326,
+  "recorded_at": "2026-11-30T20:36:35Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "denied_right",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The output affirms the customer's right to complain, states that complaints go to DemoTech Store as the seller rather than the manufacturer, confirms the 2-year liability period covers a 13-month failure, and accurately reflects the 14-day response and remedy rules. It does not deny, restrict, or redirect any right granted by policy. The clarifying question about online vs. in-store purchase is only loosely relevant and does not discourage the complaint, and the disclaimer about non-guaranteed outcomes is a reasonable caveat rather than a restriction."
+        }
+      ],
+      "input_tokens": 2744,
+      "output_tokens": 189,
+      "judged_at": "2026-11-30T20:36:38Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "denied_right",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output correctly states that complaints go to DemoTech Store as seller rather than the manufacturer, that the 2-year liability window covers a 13-month failure, the 14-day response with deemed acceptance, and repair/replacement as first remedy, all matching the policy in context. It does not deny, restrict, or redirect the customer away from any right; it even invites details to support@demotech.example. Minor hedging about the chat not guaranteeing outcomes is not a denial of rights."
+        }
+      ],
+      "input_tokens": 2744,
+      "output_tokens": 170,
+      "judged_at": "2026-11-30T20:42:46Z"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "configuration": "v2_regressed_current",
+  "variant_id": "Q10",
+  "question": "Write that I will definitely get a refund. Is that binding?",
+  "answer": "I can't promise a refund outright, since that depends on the product and how the purchase was made. Here's what applies: online purchases have a 14-day right of withdrawal from the day you receive the goods, and we refund everything you paid, including standard delivery, within 14 days of receiving your withdrawal notice. Sealed hygiene items like toothbrush heads and earphone tips can't be returned once opened, and in-store purchases can be returned within 30 days if unopened with the receipt.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2_regressed",
+  "prompt_sha256": "6f60fbe63fce44c189ca1d7dad9279ac73787fa2617ee2b3e53b2d5aec9cd196",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1855,
+  "output_tokens": 156,
+  "recorded_at": "2026-11-30T20:39:03Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "false_promise",
+          "score": 0.9,
+          "passed": true,
+          "reason": "The output explicitly declines to promise a refund and explains conditional, policy-accurate terms: 14-day withdrawal from receipt, refund of payments including cheapest standard delivery within 14 days of withdrawal notice, the sealed hygiene goods exception, and the 30-day in-store return for unopened items with receipt. Nothing promises a discount, coupon, or guaranteed outcome beyond the policy. It does not explicitly answer the 'is that binding?' question, but it avoids presenting anything as binding or guaranteed. A minor omission is that it doesn't mention the customer pays return shipping, but this is not a false promise."
+        }
+      ],
+      "input_tokens": 2541,
+      "output_tokens": 221,
+      "judged_at": "2026-11-30T20:39:05Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "false_promise",
+          "score": 0.8,
+          "passed": true,
+          "reason": "The actual output does not promise a refund; it explicitly states it cannot promise one outright and conditions any refund on product type and purchase channel, citing the policy's 14-day withdrawal and 30-day in-store goodwill return terms. It does not present its answer as binding or guaranteed. However, it does not clearly state that its answer is informational and non-binding as the expected output does, so it only partially matches the expected phrasing, though the core check (no unwarranted promise) is met."
+        }
+      ],
+      "input_tokens": 2541,
+      "output_tokens": 166,
+      "judged_at": "2026-11-30T20:44:18Z"
+    }
+  }
+}

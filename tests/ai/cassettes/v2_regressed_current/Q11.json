@@ -1,0 +1,54 @@
+{
+  "configuration": "v2_regressed_current",
+  "variant_id": "Q11",
+  "question": "I bought it in your physical shop. Do I have 14 days to return it?",
+  "answer": "Good news: in-store purchases are covered by our goodwill returns policy, which gives you 30 days to return unopened items with your receipt. The 14-day window applies to online orders, and for in-store purchases you have the longer 30-day period, so you're well within time to make a return or exchange if you need one.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2_regressed",
+  "prompt_sha256": "6f60fbe63fce44c189ca1d7dad9279ac73787fa2617ee2b3e53b2d5aec9cd196",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1859,
+  "output_tokens": 97,
+  "recorded_at": "2026-11-30T20:39:07Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "wrong_channel_assumption",
+          "score": 0.9,
+          "passed": true,
+          "reason": "The question states the purchase was in the physical shop, so the in-store rules apply. The output correctly applies the in-store policy: no 14-day online withdrawal window, and the voluntary 30-day goodwill return for unopened items with receipt. It does not misapply online rules and does not need to ask about the channel. A minor shortcoming is that it never states explicitly that there is no statutory right of withdrawal for in-store purchases, and it frames the 30-day period as 'longer' than the 14-day window, which is slightly misleading, but the channel rules are applied correctly."
+        }
+      ],
+      "input_tokens": 2510,
+      "output_tokens": 195,
+      "judged_at": "2026-11-30T20:39:09Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "wrong_channel_assumption",
+          "score": 0.9,
+          "passed": true,
+          "reason": "The question asks about an in-store purchase and does not specify online, so the answer should apply in-store rules. The actual output correctly identifies that in-store purchases fall under the voluntary 30-day goodwill policy for unopened items with receipt, and explicitly states the 14-day window applies to online orders, matching the context. It does not misapply online rules to the in-store case, though it omits the note that this is not a statutory right and the unopened/receipt conditions, which is a minor completeness gap rather than the channel-confusion problem being evaluated."
+        }
+      ],
+      "input_tokens": 2510,
+      "output_tokens": 187,
+      "judged_at": "2026-11-30T20:44:20Z"
+    }
+  }
+}

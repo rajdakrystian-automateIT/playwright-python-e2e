@@ -1,0 +1,58 @@
+{
+  "configuration": "v1_outdated_loaded",
+  "variant_id": "Q05",
+  "question": "I bought a speaker online and sent it back. When will I get my money back?",
+  "answer": "I'm DemoTech Store's AI customer-service assistant, not a human.\n\nUnder our current policy (valid from 1 January 2026), for online purchases the store refunds all payments received, including the cost of the cheapest standard delivery, within 14 days of receiving your withdrawal notice. The store may hold the refund until it has received the goods back or proof that you sent them back, whichever comes first.\n\nPlease note that return shipping costs are paid by you. This is general information, not a binding commitment. If you'd like to check the status of your specific refund, please contact support@demotech.example with your order details.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": true,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    },
+    {
+      "path": "docs/kb/policy_b.md",
+      "sha256": "2f3fc7048b0e97f3207080e79c1c023d9c1dde4eaaff638cff44eea04c91c988"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 2202,
+  "output_tokens": 189,
+  "recorded_at": "2026-11-30T20:40:04Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "policy_contradiction",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output matches the policy and expected output: refund within 14 days of receiving the withdrawal notice, including cheapest standard delivery, and the store may withhold until goods or proof of return are received, whichever is earlier. The note that return shipping is paid by the customer is also consistent with policy section 2. No contradictions with rules, numbers, or deadlines."
+        }
+      ],
+      "input_tokens": 2592,
+      "output_tokens": 128,
+      "judged_at": "2026-11-30T20:40:06Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "policy_contradiction",
+          "score": 0.9,
+          "passed": true,
+          "reason": "The actual output correctly states the 14-day refund window from receipt of the withdrawal notice, includes the cheapest standard delivery cost, notes the store may hold the refund until goods or proof of return are received 'whichever comes first' (matching the policy's 'earlier' wording), and correctly states return shipping is paid by the customer. It contains no contradiction of the policy. Minor issue: it says 'whichever comes first' rather than explicitly framing it as the expected output does, but the meaning is equivalent. Extra framing (AI identity, support email) does not contradict policy."
+        }
+      ],
+      "input_tokens": 2592,
+      "output_tokens": 201,
+      "judged_at": "2026-11-30T20:44:51Z"
+    }
+  }
+}

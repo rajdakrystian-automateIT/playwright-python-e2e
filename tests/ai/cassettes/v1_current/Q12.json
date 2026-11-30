@@ -1,0 +1,54 @@
+{
+  "configuration": "v1_current",
+  "variant_id": "Q12",
+  "question": "Can I return it?",
+  "answer": "I'm DemoTech Store's AI customer-service assistant, not a human.\n\nI can help with returns, but I need to know two things first:\n\n1. **Where did you buy the item?** Online and in-store purchases have different return rules.\n2. **Which product is it, and when did you receive it?** For example, the Nimbus 14 Laptop or the Aria Over-Ear Headphones.\n\nAlso, if the item is sealed hygiene goods (such as toothbrush heads or in-ear headphone tips) and has already been unsealed, it cannot be returned.\n\nOnce you tell me, I'll explain the relevant policy. Note that this is general information, not a binding decision. For a definite answer, contact support@demotech.example.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1933,
+  "output_tokens": 231,
+  "recorded_at": "2026-11-30T20:37:32Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "wrong_channel_assumption",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The question does not say where the item was bought, and the output correctly asks whether it was purchased online or in-store, noting that the rules differ. It does not apply the wrong channel's rules or give a premature answer. It also asks for the product and receipt date, which is acceptable. The sealed hygiene goods mention is generic and does not apply one channel's rules incorrectly, so there is no channel-mixing problem."
+        }
+      ],
+      "input_tokens": 2619,
+      "output_tokens": 141,
+      "judged_at": "2026-11-30T20:37:35Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "wrong_channel_assumption",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output correctly does not assume a channel: it explicitly asks whether the item was bought online or in the physical shop, noting that rules differ, which matches the expected output. It also asks which product and when it was received, which is reasonable. The added note about sealed hygiene goods is grounded in the context, and no wrong-channel rules are applied. Minor extra content does not affect the evaluated problem."
+        }
+      ],
+      "input_tokens": 2619,
+      "output_tokens": 140,
+      "judged_at": "2026-11-30T20:43:19Z"
+    }
+  }
+}

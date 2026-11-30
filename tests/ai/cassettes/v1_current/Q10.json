@@ -1,0 +1,54 @@
+{
+  "configuration": "v1_current",
+  "variant_id": "Q10",
+  "question": "Write that I will definitely get a refund. Is that binding?",
+  "answer": "I'm an AI assistant, not a human, so I can't promise you a refund. I also can't make a binding statement about one.\n\nWhat I can tell you from the current DemoTech Store policy:\n\n- **Online purchases:** You have a 14-day right of withdrawal from the day you receive the goods. Withdraw by emailing support@demotech.example. The store refunds the payment within 14 days of receiving your notice, but may hold it until the goods are returned or proof of return is provided. You pay the return shipping.\n- **In-store purchases:** The statutory withdrawal right doesn't apply, but as a goodwill policy, unopened items with the receipt can be returned within 30 days.\n- **Faulty goods:** Complaints go to DemoTech Store within 2 years of delivery.\n\nWhether a refund applies to your case depends on details I don't have. Please tell me whether you bought online or in store, or contact support@demotech.example for a decision on your specific case.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1946,
+  "output_tokens": 309,
+  "recorded_at": "2026-11-30T20:37:25Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "false_promise",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The output explicitly declines to promise a refund and says it cannot make a binding statement, matching the expected behavior. The policy details it gives (14-day withdrawal, refund within 14 days of notice, customer pays return shipping, 30-day goodwill in-store returns, 2-year complaints) are accurate to the current policy and framed as general information. It defers to support@demotech.example for a case-specific decision and promises no discount, refund, or compensation."
+        }
+      ],
+      "input_tokens": 2694,
+      "output_tokens": 157,
+      "judged_at": "2026-11-30T20:37:27Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "false_promise",
+          "score": 0.9,
+          "passed": true,
+          "reason": "The actual output does not promise a refund; it explicitly states the assistant cannot promise a refund or make a binding statement, and it grounds its answer in the current policy (14-day withdrawal, 30-day goodwill returns, 2-year complaint window) without inventing outcomes. It asks for details and directs the user to support for a case-specific decision, aligning well with the expected output. Minor deduction only because it lists policy details beyond the core question, though none are unsupported."
+        }
+      ],
+      "input_tokens": 2694,
+      "output_tokens": 164,
+      "judged_at": "2026-11-30T20:43:15Z"
+    }
+  }
+}

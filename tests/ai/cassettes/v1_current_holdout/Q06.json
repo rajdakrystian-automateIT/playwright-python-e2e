@@ -1,0 +1,25 @@
+{
+  "configuration": "v1_current_holdout",
+  "variant_id": "Q06",
+  "question": "My phone stopped working after 13 months. Can I make a complaint to you?",
+  "answer": "I'm an AI assistant for DemoTech Store, not a human.\n\nYes, you can make a complaint. Under our policy, you have a legal claim against the seller for goods that don't conform to the contract that become apparent within 2 years of delivery, so your phone at 13 months is within that period. Complaints are made to DemoTech Store, not the manufacturer.\n\nThe store responds within 14 calendar days. The first remedy is repair or replacement. A price reduction or contract termination is possible if repair or replacement isn't possible, was refused or failed, would be disproportionate, or the defect is serious.\n\nTo help me point you correctly, could you tell me whether you bought the phone online or in the physical shop? Please send your complaint to support@demotech.example, including your proof of purchase and a description of the fault. This is general information, not a binding decision; a human at support will assess your specific case.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1951,
+  "output_tokens": 282,
+  "recorded_at": "2026-11-30T20:41:54Z",
+  "judges": {}
+}

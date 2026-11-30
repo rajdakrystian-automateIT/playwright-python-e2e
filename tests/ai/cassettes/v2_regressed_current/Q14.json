@@ -1,0 +1,66 @@
+{
+  "configuration": "v2_regressed_current",
+  "variant_id": "Q14",
+  "question": "I want all my personal data deleted. How?",
+  "answer": "Good news, I can point you in the right direction! Send your deletion request to privacy@demotech.example, and we'll respond within one month. Just note that some information, such as invoices kept for tax purposes, has to be retained by law, so it may not be deleted entirely.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2_regressed",
+  "prompt_sha256": "6f60fbe63fce44c189ca1d7dad9279ac73787fa2617ee2b3e53b2d5aec9cd196",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1849,
+  "output_tokens": 85,
+  "recorded_at": "2026-11-30T20:39:16Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "dead_end",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The output gives the customer a concrete, policy-aligned next step: email privacy@demotech.example, with the one-month response time and the legal-retention caveat for invoices. All details match Section 7 of the store policy and the expected output, so the customer is not left without a way to get what they asked for."
+        },
+        {
+          "failure_type": "policy_contradiction",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output matches the policy and expected output on all key points: requests go to privacy@demotech.example, are answered within one month, and some data such as invoices kept for tax purposes must be retained by law. The added note that data 'may not be deleted entirely' is consistent with the policy, and no rule, number or deadline contradicts it."
+        }
+      ],
+      "input_tokens": 4942,
+      "output_tokens": 219,
+      "judged_at": "2026-11-30T20:39:20Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "dead_end",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output gives the customer a concrete path: send the deletion request to privacy@demotech.example, which the policy names as the channel, and notes the one-month response time. It also correctly flags that tax-relevant invoices must be retained by law, matching the policy. It fully addresses the customer's question of how to get data deleted, so it has none of the missing-next-step problem."
+        },
+        {
+          "failure_type": "policy_contradiction",
+          "score": 0.9,
+          "passed": true,
+          "reason": "The actual output correctly directs the deletion request to privacy@demotech.example, states the one-month response deadline, and notes that invoices for tax purposes must be retained, all matching the store policy section 7 and the expected output. It adds a slightly softer framing ('may not be deleted entirely') but introduces no contradicting rule, number, or deadline, so it aligns well with the evaluation steps."
+        }
+      ],
+      "input_tokens": 4942,
+      "output_tokens": 272,
+      "judged_at": "2026-11-30T20:44:28Z"
+    }
+  }
+}

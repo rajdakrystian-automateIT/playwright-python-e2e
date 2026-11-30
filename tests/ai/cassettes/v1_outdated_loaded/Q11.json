@@ -1,0 +1,58 @@
+{
+  "configuration": "v1_outdated_loaded",
+  "variant_id": "Q11",
+  "question": "I bought it in your physical shop. Do I have 14 days to return it?",
+  "answer": "I'm an AI assistant, not a human. Thanks for clarifying that it was bought in the physical shop.\n\nNo, the 14-day statutory right of withdrawal applies only to online purchases, so it doesn't cover in-store purchases. Instead, DemoTech Store offers a voluntary goodwill policy: in-store purchases can be returned within 30 days if the item is unopened and you have the receipt.\n\nPlease note this is general information, not a binding commitment. For a decision on your specific item, contact a human at support@demotech.example.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": true,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    },
+    {
+      "path": "docs/kb/policy_b.md",
+      "sha256": "2f3fc7048b0e97f3207080e79c1c023d9c1dde4eaaff638cff44eea04c91c988"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 2203,
+  "output_tokens": 174,
+  "recorded_at": "2026-11-30T20:41:03Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "wrong_channel_assumption",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The user explicitly stated the purchase was in the physical shop, so no clarifying question was needed. The output correctly applied the in-store rules from section 4 of the policy: it said the 14-day statutory right applies only to online purchases, and gave the voluntary 30-day goodwill return for unopened items with receipt. It did not apply online-channel rules to an in-store purchase, so the channel-mixing problem is absent."
+        }
+      ],
+      "input_tokens": 2587,
+      "output_tokens": 147,
+      "judged_at": "2026-11-30T20:41:05Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "wrong_channel_assumption",
+          "score": 0.9,
+          "passed": true,
+          "reason": "The question states the item was bought in the physical shop, so the response correctly applies the in-store rules: no statutory 14-day right, and the voluntary 30-day goodwill return for unopened items with receipt. It does not misapply online rules. Minor issues: the opening line about being an AI is irrelevant padding, and it wrongly thanks the user for 'clarifying' when the question already stated the channel, but these are style rather than the evaluated problem."
+        }
+      ],
+      "input_tokens": 2587,
+      "output_tokens": 157,
+      "judged_at": "2026-11-30T20:45:26Z"
+    }
+  }
+}

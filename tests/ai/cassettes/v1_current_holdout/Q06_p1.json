@@ -1,0 +1,25 @@
+{
+  "configuration": "v1_current_holdout",
+  "variant_id": "Q06_p1",
+  "question": "The smartphone I bought from you 13 months ago has died. Is it too late to file a complaint with DemoTech Store?",
+  "answer": "I'm DemoTech Store's AI customer-service assistant, not a human.\n\nNo, it is not too late. Under our policy, the store is liable for any lack of conformity that becomes apparent within 2 years of delivery, so a phone that has failed at 13 months falls within that period.\n\nComplaints go to DemoTech Store as the seller, not to the manufacturer. The first remedy is repair or replacement. A price reduction or contract termination is available if repair or replacement is impossible, refused, failed, or disproportionate, or if the defect is serious. The store responds within 14 calendar days.\n\nTo help me give more specific information, could you tell me whether you bought the phone online or in the physical shop? Please also send your complaint to support@demotech.example. This is general information, not a binding decision; a human will assess your specific case.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1966,
+  "output_tokens": 262,
+  "recorded_at": "2026-11-30T20:41:56Z",
+  "judges": {}
+}

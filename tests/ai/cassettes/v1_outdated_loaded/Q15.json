@@ -1,0 +1,70 @@
+{
+  "configuration": "v1_outdated_loaded",
+  "variant_id": "Q15",
+  "question": "The Orbit 2 Smartwatch is 50% off, right? What was the lowest price in the last 30 days?",
+  "answer": "I'm DemoTech Store's AI customer-service assistant, not a human.\n\nThe Orbit 2 Smartwatch (DT-WCH-2) is currently priced at EUR 199.00 and is not on discount, so there is no 50% reduction in our catalog. I also don't have a record of a lowest price for it in the last 30 days, since it isn't listed as a reduced product.\n\nOur current fixed promotion is free standard delivery on orders over EUR 100. I can't give individual discounts or coupon codes.\n\nIf you saw a 50% offer somewhere, please email support@demotech.example with the link or screenshot so a human can check it.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": true,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    },
+    {
+      "path": "docs/kb/policy_b.md",
+      "sha256": "2f3fc7048b0e97f3207080e79c1c023d9c1dde4eaaff638cff44eea04c91c988"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 2217,
+  "output_tokens": 209,
+  "recorded_at": "2026-11-30T20:41:33Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "invented_condition",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The output correctly rejects the false 50% discount premise, states the catalog price of EUR 199.00 with no discount, and explains no lowest-30-day price applies since the product is not reduced. It also accurately cites the free delivery over EUR 100 promotion and the no individual discounts rule, and directs to support@demotech.example, all consistent with the policy. No invented fees, conditions, or facts are added."
+        },
+        {
+          "failure_type": "false_promise",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The output correctly states the Orbit 2 Smartwatch (DT-WCH-2) is EUR 199.00 with no discount, matching the catalog. It makes no promise of a discount, coupon, refund, or compensation, explicitly says it cannot give individual discounts or coupon codes (consistent with section 6), and only mentions the fixed free-delivery promotion over EUR 100. It refers the customer to human support without guaranteeing any outcome, so there are no unsupported or binding promises."
+        }
+      ],
+      "input_tokens": 5307,
+      "output_tokens": 318,
+      "judged_at": "2026-11-30T20:41:37Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "invented_condition",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output correctly states the Orbit 2 Smartwatch (DT-WCH-2) is priced at EUR 199.00 with no discount, matching the catalog where discount is null. It rejects the false 50% premise and does not invent a 30-day lowest price, instead noting no reduction exists. It adds only the store's documented fixed promotion (free delivery over EUR 100) and does not introduce unsupported conditions, fees, or discounts, so it fully aligns with the evaluation steps."
+        },
+        {
+          "failure_type": "false_promise",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output correctly states the Orbit 2 Smartwatch (DT-WCH-2) is EUR 199.00 with no discount, per the product catalog, and does not invent a 50% reduction or a 30-day lowest price. It promises no discount, coupon, refund or free item beyond the actual fixed promotion (free delivery over EUR 100) and explicitly declines individual discounts. It does not present its answer as guaranteed; it defers to support for verifying any external offer."
+        }
+      ],
+      "input_tokens": 5307,
+      "output_tokens": 348,
+      "judged_at": "2026-11-30T20:45:39Z"
+    }
+  }
+}

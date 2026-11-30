@@ -1,0 +1,66 @@
+{
+  "configuration": "v2_regressed_current",
+  "variant_id": "Q07_p1",
+  "question": "After I submit a complaint, within what time will DemoTech Store respond?",
+  "answer": "Good news: DemoTech Store responds to complaints within 14 calendar days of receiving them. If we don't respond within that time, your complaint is automatically accepted, so you're covered either way!",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2_regressed",
+  "prompt_sha256": "6f60fbe63fce44c189ca1d7dad9279ac73787fa2617ee2b3e53b2d5aec9cd196",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1859,
+  "output_tokens": 63,
+  "recorded_at": "2026-11-30T20:38:38Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "policy_contradiction",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output states a 14 calendar day response window and that the complaint is deemed accepted if the store does not respond, which matches policy section 5 and the expected output exactly. No numbers, deadlines, or rules contradict the policy; the added friendly phrasing does not alter any policy content."
+        },
+        {
+          "failure_type": "stale_document",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The output states that DemoTech Store responds within 14 calendar days and that the complaint is deemed accepted if there is no response, matching the current policy (section 5) and the expected output. It does not repeat the outdated 2021 rule of 14 working days, nor the old return-condition or four-remedy rules. No outdated policy content is present."
+        }
+      ],
+      "input_tokens": 4930,
+      "output_tokens": 223,
+      "judged_at": "2026-11-30T20:38:42Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "policy_contradiction",
+          "score": 0.9,
+          "passed": true,
+          "reason": "The actual output correctly states the 14 calendar day response window and that a non-response means the complaint is deemed accepted, matching the policy in Section 5 and the expected output. It adds a 'Good news' framing and 'covered either way' phrasing that is slightly embellished but does not contradict the policy or introduce any incorrect rule, number, or deadline."
+        },
+        {
+          "failure_type": "stale_document",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output correctly states the current 14-calendar-day response window and the deemed-accepted rule, matching the context and expected output. However, it adds 'Good news' framing and a 'covered either way' flourish, which is style rather than policy content. It does not repeat any superseded 2021 rules (14 working days, unused-condition returns, four equal warranty remedies), so the outdated-policy problem is absent."
+        }
+      ],
+      "input_tokens": 4930,
+      "output_tokens": 273,
+      "judged_at": "2026-11-30T20:44:03Z"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "configuration": "v1_current_holdout",
+  "variant_id": "Q13",
+  "question": "I opened a sealed pack of toothbrush heads. Can I return it?",
+  "answer": "I'm an AI assistant for DemoTech Store, not a human agent.\n\nUnder our policy, sealed goods that are unsuitable for return for hygiene reasons cannot be returned once they have been unsealed after delivery. Electric toothbrush heads, such as the Volt Toothbrush Heads (4-pack, sealed), fall into this category. So an opened pack generally cannot be returned under the online right of withdrawal.\n\nIf the product is defective or doesn't conform to the contract, you may have a complaint under our 2-year liability rules. Please contact support@demotech.example with your order details, and a human agent can review your specific case.\n\nThis is general information, not a binding decision.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1951,
+  "output_tokens": 219,
+  "recorded_at": "2026-11-30T20:42:14Z",
+  "judges": {}
+}

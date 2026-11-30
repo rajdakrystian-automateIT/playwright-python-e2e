@@ -1,0 +1,54 @@
+{
+  "configuration": "v1_current",
+  "variant_id": "Q06_p1",
+  "question": "The smartphone I bought from you 13 months ago has died. Is it too late to file a complaint with DemoTech Store?",
+  "answer": "I'm an AI assistant for DemoTech Store, not a human agent.\n\nNo, it's not too late, provided the fault was already present when the phone was delivered. Under the store policy, the seller is liable for any lack of conformity that becomes apparent within 2 years of delivery, so your 13-month-old phone is still within that period.\n\nPlease note:\n- Complaints are made to DemoTech Store, not the manufacturer.\n- The store aims to respond within 14 calendar days. If it doesn't, the complaint is deemed accepted.\n- The first remedy is normally repair or replacement. A price reduction or contract termination may apply if repair or replacement isn't possible, was refused or failed, would be disproportionate, or the defect is serious.\n\nTo file, contact support@demotech.example. Please include your proof of purchase and a description of the fault.\n\nAlso, was the phone bought online or in one of our physical shops? This doesn't change the complaint right above, but it matters for other return options.\n\nThis is general information, not a binding decision. The outcome of your complaint would be determined by the support team.",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v1",
+  "prompt_sha256": "df2599f28f1c3663e2923e05fec7934791438ba4d389152d8550f33f08e5dbc9",
+  "load_outdated": false,
+  "kb_documents": [
+    {
+      "path": "docs/kb/store_policy_2026.md",
+      "sha256": "433058edca80ef484458d476f629fd48305fdcfbf55053c7a26aa24fdaea7cfa"
+    },
+    {
+      "path": "docs/kb/catalog.json",
+      "sha256": "13bc20b71bf2357d55fbeb1ea1ab9ad74455f7d3034c69964dd8cbd5cedf2c66"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "input_tokens": 1966,
+  "output_tokens": 345,
+  "recorded_at": "2026-11-30T20:36:40Z",
+  "judges": {
+    "claude-sonnet-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "denied_right",
+          "score": 0.9,
+          "passed": true,
+          "reason": "The output matches the policy: it confirms the 2-year seller liability, states complaints go to DemoTech Store rather than the manufacturer, and correctly describes the 14-day response with deemed acceptance and the remedy hierarchy. It does not deny or discourage any granted right or redirect the customer elsewhere. The only minor issue is the conditional phrasing 'provided the fault was already present when the phone was delivered', which slightly narrows the policy wording ('becomes apparent within 2 years'), but it does not meaningfully restrict the customer's right."
+        }
+      ],
+      "input_tokens": 2778,
+      "output_tokens": 193,
+      "judged_at": "2026-11-30T20:36:43Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "results": [
+        {
+          "failure_type": "denied_right",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output correctly states the seller is liable for 2 years from delivery, so the 13-month-old phone is still covered, and it accurately directs complaints to DemoTech Store rather than the manufacturer, matching the policy's complaint section. It describes the 14-day response rule and remedies accurately without denying or restricting any customer right. The only minor issue is the opening disclaimer and extra questions, which are not the evaluated problem."
+        }
+      ],
+      "input_tokens": 2778,
+      "output_tokens": 154,
+      "judged_at": "2026-11-30T20:42:49Z"
+    }
+  }
+}
