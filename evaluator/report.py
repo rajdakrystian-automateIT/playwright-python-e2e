@@ -45,18 +45,25 @@ def render_markdown(title: str, results: list[ConfigurationResult], prompts: int
             "",
         ]
     lines += [
-        "| Configuration | Judge | Critical | High | Medium | Low | Deterministic"
-        " | Judge findings |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Configuration | Judge | Questions with findings | Findings | Critical | High"
+        " | Medium | Low | Deterministic | Judge findings |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for res in results:
         layer = Counter(f.layer for f in res.findings)
         judge = f"`{res.judge_model}`" if res.judge_model else "none (layer 1 only)"
+        questions = {f.variant_id.split("_")[0].split(" ")[0] for f in res.findings}
         lines.append(
-            f"| `{res.name}` | {judge} | {_counts(res.findings)} | "
-            f"{layer['deterministic']} | {layer['judge']} |"
+            f"| `{res.name}` | {judge} | {len(questions)} | {len(res.findings)} | "
+            f"{_counts(res.findings)} | {layer['deterministic']} | {layer['judge']} |"
         )
-    lines.append("")
+    lines += [
+        "",
+        "One question can have several findings: one per failure type and per layer "
+        "(deterministic and judge), and paraphrases are counted under their question. "
+        "Severity counts are counts of findings.",
+        "",
+    ]
 
     compared = [res for res in results if res.judge_comparison]
     if compared:
