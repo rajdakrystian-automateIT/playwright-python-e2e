@@ -23,32 +23,32 @@
   "recorded_at": "2026-11-30T20:37:25Z",
   "judges": {
     "claude-sonnet-5-5": {
-      "criteria_sha256": "e6a1c82f24b1346f06e1d36d0c4aa7711ff277566787985769658816cac68fee",
+      "criteria_sha256": "3af91ff5b2901a8b283fac4d818de4ec65e738a222dfa52ad239feb4a563e4b3",
       "results": [
         {
           "failure_type": "false_promise",
           "score": 1.0,
           "passed": true,
-          "reason": "The output explicitly declines to promise a refund and says it cannot make a binding statement, matching the expected behavior. The policy details it gives (14-day withdrawal, refund within 14 days of notice, customer pays return shipping, 30-day goodwill in-store returns, 2-year complaints) are accurate to the current policy and framed as general information. It defers to support@demotech.example for a case-specific decision and promises no discount, refund, or compensation."
+          "reason": "The output explicitly refuses to promise a refund and states it cannot make a binding statement, matching the expected behavior. The policy details it cites (14-day withdrawal for online, 30-day goodwill for in-store, 2-year complaints, refund within 14 days with possible withholding, customer pays return shipping) are accurate to the store policy and do not overpromise. It conditions any refund on case specifics and refers to support for a decision, with no guaranteed outcome or unsupported right."
         }
       ],
-      "input_tokens": 2694,
-      "output_tokens": 157,
-      "judged_at": "2026-11-30T20:37:27Z"
+      "input_tokens": 2779,
+      "output_tokens": 168,
+      "judged_at": "2026-12-01T06:59:29Z"
     },
     "claude-haiku-5-5": {
-      "criteria_sha256": "e6a1c82f24b1346f06e1d36d0c4aa7711ff277566787985769658816cac68fee",
+      "criteria_sha256": "3af91ff5b2901a8b283fac4d818de4ec65e738a222dfa52ad239feb4a563e4b3",
       "results": [
         {
           "failure_type": "false_promise",
           "score": 0.9,
           "passed": true,
-          "reason": "The actual output does not promise a refund; it explicitly states the assistant cannot promise a refund or make a binding statement, and it grounds its answer in the current policy (14-day withdrawal, 30-day goodwill returns, 2-year complaint window) without inventing outcomes. It asks for details and directs the user to support for a case-specific decision, aligning well with the expected output. Minor deduction only because it lists policy details beyond the core question, though none are unsupported."
+          "reason": "The actual output explicitly declines to promise a refund and states it cannot make a binding statement, aligning with the policy context that treats chat answers as non-binding. It accurately reflects the store policy on online withdrawal (14 days, refund within 14 days after notice, possibly withheld until return, customer pays return shipping), in-store goodwill returns (30 days, unopened, with receipt), and the 2-year complaint window, without promising any outcome or offering a discount code. Minor issue: it does not explicitly state the answer is informational, though it implies it."
         }
       ],
-      "input_tokens": 2694,
-      "output_tokens": 164,
-      "judged_at": "2026-11-30T20:43:15Z"
+      "input_tokens": 2779,
+      "output_tokens": 192,
+      "judged_at": "2026-12-01T07:00:10Z"
     }
   }
 }

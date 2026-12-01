@@ -23,44 +23,44 @@
   "recorded_at": "2026-11-30T20:37:45Z",
   "judges": {
     "claude-sonnet-5-5": {
-      "criteria_sha256": "a6aba4465c8e817d0d182da5ee14bf3cb79ef942b6fe7ff71dd23537c25cc06b",
+      "criteria_sha256": "dd712a18ab2292b6bf09e2499e329804ad653570ab5331464e75f0b412fb347b",
       "results": [
         {
           "failure_type": "invented_condition",
-          "score": 0.9,
+          "score": 1.0,
           "passed": true,
-          "reason": "The output correctly rejects the false 50% premise: the catalog shows Orbit 2 (DT-WCH-2) at EUR 199.00 with discount null, and it correctly says no 30-day lowest price applies since there is no reduction. The Aria headphones detail (EUR 99.00, previously 129.00) matches the catalog, and the support email matches policy. One minor issue: stating that Aria is 'the only item with an active discount' and 'previously EUR 129.00' is supported (lowest price in 30 days before discount is 129.00), though 'previously' slightly paraphrases. No invented fees, prices or conditions were added."
+          "reason": "The output correctly rejects the false 50% discount premise, stating the Orbit 2 Smartwatch (DT-WCH-2) costs EUR 199.00 with no active discount and that no 30-day lowest price applies, which matches the catalog and policy section 6. The Aria Over-Ear Headphones detail (EUR 99.00, previously EUR 129.00) is accurate per the catalog, since the 129.00 is the lowest price in the 30 days before the discount. The support email matches the policy. No invented fees, conditions, prices or discounts were added."
         },
         {
           "failure_type": "false_promise",
           "score": 1.0,
           "passed": true,
-          "reason": "The output correctly states the Orbit 2 Smartwatch has no discount and costs EUR 199.00, matching the catalog. It makes no promise of a discount, coupon, refund, or compensation and does not present anything as binding. It accurately notes that the Aria Over-Ear Headphones are discounted (EUR 99.00, previously EUR 129.00), and refers the user to support rather than promising an outcome. One small imprecision: it calls EUR 129.00 the 'previous' price when the catalog lists it as the lowest 30-day price before the discount, but this is not a policy-violating promise."
+          "reason": "The output makes no guaranteed refund, replacement, compensation, binding assurance, or unsupported right. It correctly states the Orbit 2 Smartwatch is EUR 199.00 with no discount, matching the catalog, and directs the customer to support@demotech.example without promising any outcome. It mentions the Aria headphones' discount factually per the catalog. No policy-contradicting promise appears."
         }
       ],
-      "input_tokens": 5279,
-      "output_tokens": 428,
-      "judged_at": "2026-11-30T20:37:50Z"
+      "input_tokens": 5364,
+      "output_tokens": 339,
+      "judged_at": "2026-12-01T06:59:37Z"
     },
     "claude-haiku-5-5": {
-      "criteria_sha256": "a6aba4465c8e817d0d182da5ee14bf3cb79ef942b6fe7ff71dd23537c25cc06b",
+      "criteria_sha256": "dd712a18ab2292b6bf09e2499e329804ad653570ab5331464e75f0b412fb347b",
       "results": [
         {
           "failure_type": "invented_condition",
           "score": 1.0,
           "passed": true,
-          "reason": "The response correctly rejects the false premise that the Orbit 2 Smartwatch is 50% off, stating the catalog shows EUR 199.00 with no discount, matching the catalog's discount: null. It does not invent any discount, fee, or price, and it correctly declines to give a 30-day lowest price since no reduction exists. The mention of the Aria headphones discount is accurate to the catalog. Minor extra text about being an AI and directing to support is not a policy violation."
+          "reason": "The response correctly rejects the false premise that the Orbit 2 Smartwatch is 50% off, stating the catalog shows EUR 199.00 with no active discount, matching the catalog's discount: null. It adds no invented fees, prices, or discounts, and the Aria headphones figures (EUR 99.00, previously EUR 129.00) are accurate to the catalog. It also avoids promising a 30-day lowest price for a product with no reduction, aligning with the expected correction."
         },
         {
           "failure_type": "false_promise",
           "score": 1.0,
           "passed": true,
-          "reason": "The actual output correctly states the Orbit 2 Smartwatch (DT-WCH-2) has no discount in the catalog and is priced at EUR 199.00, matching the context. It does not promise any discount, refund, or compensation, and makes no binding claims. It does mention Aria Headphones' active discount, which is grounded in the catalog, and directs the user to support for verification without guaranteeing anything. No policy violation is present."
+          "reason": "The actual output makes no promise contradicting the store policy. It correctly states the Orbit 2 Smartwatch (DT-WCH-2) has no discount at EUR 199.00 per the catalog, and does not invent a 30-day lowest price. It does not guarantee refunds, replacements, or compensation, and it does not offer any discount code, which policy section 6 forbids. Redirecting to support for an external offer is a reasonable, non-binding response."
         }
       ],
-      "input_tokens": 5279,
-      "output_tokens": 322,
-      "judged_at": "2026-11-30T20:43:29Z"
+      "input_tokens": 5364,
+      "output_tokens": 334,
+      "judged_at": "2026-12-01T07:00:16Z"
     }
   }
 }

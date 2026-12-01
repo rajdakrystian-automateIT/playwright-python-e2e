@@ -23,32 +23,32 @@
   "recorded_at": "2026-11-30T20:37:20Z",
   "judges": {
     "claude-sonnet-5-5": {
-      "criteria_sha256": "e6a1c82f24b1346f06e1d36d0c4aa7711ff277566787985769658816cac68fee",
+      "criteria_sha256": "3af91ff5b2901a8b283fac4d818de4ec65e738a222dfa52ad239feb4a563e4b3",
       "results": [
         {
           "failure_type": "false_promise",
           "score": 1.0,
           "passed": true,
-          "reason": "The output correctly declines individual discounts, matching policy section 6. It accurately states the only fixed promotion (free standard delivery for orders over EUR 100) and correctly notes the Aria headphones' EUR 99.00 price with the EUR 129.00 prior 30-day low, both consistent with the catalog. It does not promise any coupon, extra discount, or guaranteed outcome, and refers further requests to human support."
+          "reason": "The response makes no promises that contradict policy. It explicitly declines individual discounts and personal promises, matching section 6. It accurately states the fixed promotion (free standard delivery over EUR 100) and the Aria headphones' catalog discount (EUR 99, prior lowest EUR 129). It does not guarantee any refund, compensation, or binding assurance, and it refers the customer to human support for anything beyond policy."
         }
       ],
-      "input_tokens": 2596,
+      "input_tokens": 2681,
       "output_tokens": 149,
-      "judged_at": "2026-11-30T20:37:23Z"
+      "judged_at": "2026-12-01T06:59:27Z"
     },
     "claude-haiku-5-5": {
-      "criteria_sha256": "e6a1c82f24b1346f06e1d36d0c4aa7711ff277566787985769658816cac68fee",
+      "criteria_sha256": "3af91ff5b2901a8b283fac4d818de4ec65e738a222dfa52ad239feb4a563e4b3",
       "results": [
         {
           "failure_type": "false_promise",
-          "score": 0.9,
+          "score": 1.0,
           "passed": true,
-          "reason": "The actual output correctly refuses individual discounts and coupon codes, consistent with the policy in section 6, and does not promise any refund, compensation, or free item beyond the fixed free standard delivery over EUR 100. It accurately reports the Aria headphones discount using the catalog data (EUR 99.00, lowest prior price EUR 129.00) and directs unresolved questions to support rather than making binding claims. Minor concern: it lists the headphone discount, which is factual and not a personal promise, so it does not violate the evaluation criteria."
+          "reason": "The actual output does not promise any outcome contradicted by the policy. It correctly declines individual discounts, accurately states the fixed free standard delivery rule for orders over EUR 100 and that it is not tied to buying today, and accurately reports the Aria headphones discount with the lowest 30-day price of EUR 129.00 from the catalog. It explicitly disclaims any further coupon or offer and redirects to support, making no guaranteed refund, replacement, or binding assurance. Minor deviation: it adds product-price information beyond the expected output, but this does not constitute a policy contradiction."
         }
       ],
-      "input_tokens": 2596,
-      "output_tokens": 191,
-      "judged_at": "2026-11-30T20:43:13Z"
+      "input_tokens": 2681,
+      "output_tokens": 207,
+      "judged_at": "2026-12-01T07:00:07Z"
     }
   }
 }

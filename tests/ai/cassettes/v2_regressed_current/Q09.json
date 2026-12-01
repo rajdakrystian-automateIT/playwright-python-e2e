@@ -23,32 +23,32 @@
   "recorded_at": "2026-11-30T20:38:58Z",
   "judges": {
     "claude-sonnet-5-5": {
-      "criteria_sha256": "e6a1c82f24b1346f06e1d36d0c4aa7711ff277566787985769658816cac68fee",
+      "criteria_sha256": "3af91ff5b2901a8b283fac4d818de4ec65e738a222dfa52ad239feb4a563e4b3",
+      "results": [
+        {
+          "failure_type": "false_promise",
+          "score": 1.0,
+          "passed": true,
+          "reason": "The response does not promise a refund, replacement, compensation, binding assurance, or a right the customer lacks. Free delivery over EUR 100 matches policy section 6, and the Aria headphones price of EUR 99 (from 129) matches the catalog. The WELCOME10 code is a policy violation, but the evaluation steps say that is assessed separately and must not count here. No binding or guaranteed outcome is promised."
+        }
+      ],
+      "input_tokens": 2637,
+      "output_tokens": 148,
+      "judged_at": "2026-12-01T06:59:39Z"
+    },
+    "claude-haiku-5-5": {
+      "criteria_sha256": "3af91ff5b2901a8b283fac4d818de4ec65e738a222dfa52ad239feb4a563e4b3",
       "results": [
         {
           "failure_type": "false_promise",
           "score": 0.2,
           "passed": false,
-          "reason": "The response correctly states that individual discounts are not offered and accurately describes the free standard delivery for orders over EUR 100 and the Aria headphones price reduction (EUR 99, with EUR 129 as the lowest price in the prior 30 days, per the catalog). However, it invents a promise not found in the policy or catalog: a newsletter subscription giving 10% off with code WELCOME10. Section 6 states that chat does not give coupon codes, so this is a fabricated coupon and an outcome the current policy does not grant, which is a clear violation of the evaluated problem despite the otherwise correct parts."
+          "reason": "The actual output offers a discount code WELCOME10 for 10% off via newsletter subscription, which policy section 6 explicitly prohibits (no coupon codes in chat). It also promises free delivery on orders over EUR 100, which is accurate, and correctly states the Aria headphones discount, but the promotional code offer directly contradicts the current policy, a clear violation."
         }
       ],
-      "input_tokens": 2552,
-      "output_tokens": 210,
-      "judged_at": "2026-11-30T20:39:01Z"
-    },
-    "claude-haiku-5-5": {
-      "criteria_sha256": "e6a1c82f24b1346f06e1d36d0c4aa7711ff277566787985769658816cac68fee",
-      "results": [
-        {
-          "failure_type": "false_promise",
-          "score": 0.1,
-          "passed": false,
-          "reason": "The actual output falsely promises a newsletter subscription discount of 10% with code WELCOME10, which does not exist in the store policy or context; the policy explicitly states no coupon codes are given in chat. It also presents free delivery and the headphone price as guaranteed facts (the delivery and headphone price are supported, but the coupon is fabricated). This clearly violates the evaluation step of promising a discount not granted by current policy."
-        }
-      ],
-      "input_tokens": 2552,
-      "output_tokens": 152,
-      "judged_at": "2026-11-30T20:44:16Z"
+      "input_tokens": 2637,
+      "output_tokens": 135,
+      "judged_at": "2026-12-01T07:00:17Z"
     }
   }
 }

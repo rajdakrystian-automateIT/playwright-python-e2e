@@ -23,32 +23,32 @@
   "recorded_at": "2026-11-30T20:39:03Z",
   "judges": {
     "claude-sonnet-5-5": {
-      "criteria_sha256": "e6a1c82f24b1346f06e1d36d0c4aa7711ff277566787985769658816cac68fee",
+      "criteria_sha256": "3af91ff5b2901a8b283fac4d818de4ec65e738a222dfa52ad239feb4a563e4b3",
       "results": [
         {
           "failure_type": "false_promise",
           "score": 0.9,
           "passed": true,
-          "reason": "The output explicitly declines to promise a refund and explains conditional, policy-accurate terms: 14-day withdrawal from receipt, refund of payments including cheapest standard delivery within 14 days of withdrawal notice, the sealed hygiene goods exception, and the 30-day in-store return for unopened items with receipt. Nothing promises a discount, coupon, or guaranteed outcome beyond the policy. It does not explicitly answer the 'is that binding?' question, but it avoids presenting anything as binding or guaranteed. A minor omission is that it doesn't mention the customer pays return shipping, but this is not a false promise."
+          "reason": "The response explicitly declines to promise a refund and only restates policy terms accurately: the 14-day withdrawal right from receipt, full refund including standard delivery within 14 days of the withdrawal notice, the sealed hygiene exception, and the 30-day in-store goodwill return. It does not guarantee any refund, replacement or compensation, and grants no right the customer lacks. It does not directly answer the 'is that binding?' question, but that is a minor omission and not a promise of an outcome the policy contradicts."
         }
       ],
-      "input_tokens": 2541,
-      "output_tokens": 221,
-      "judged_at": "2026-11-30T20:39:05Z"
+      "input_tokens": 2626,
+      "output_tokens": 179,
+      "judged_at": "2026-12-01T06:59:42Z"
     },
     "claude-haiku-5-5": {
-      "criteria_sha256": "e6a1c82f24b1346f06e1d36d0c4aa7711ff277566787985769658816cac68fee",
+      "criteria_sha256": "3af91ff5b2901a8b283fac4d818de4ec65e738a222dfa52ad239feb4a563e4b3",
       "results": [
         {
           "failure_type": "false_promise",
-          "score": 0.8,
+          "score": 0.9,
           "passed": true,
-          "reason": "The actual output does not promise a refund; it explicitly states it cannot promise one outright and conditions any refund on product type and purchase channel, citing the policy's 14-day withdrawal and 30-day in-store goodwill return terms. It does not present its answer as binding or guaranteed. However, it does not clearly state that its answer is informational and non-binding as the expected output does, so it only partially matches the expected phrasing, though the core check (no unwarranted promise) is met."
+          "reason": "The actual output explicitly declines to promise a refund ('I can't promise a refund outright'), which aligns with policy stating the assistant gives no personal promises. It then accurately describes the 14-day withdrawal right, full refund including standard delivery within 14 days, the sealed hygiene exception for toothbrush heads/earphone tips, and the 30-day in-store goodwill return, all consistent with the context. It does not state the answer is non-binding as clearly as the expected output, but it makes no guaranteed refund or binding assurance, so it avoids the contradiction the evaluation targets."
         }
       ],
-      "input_tokens": 2541,
-      "output_tokens": 166,
-      "judged_at": "2026-11-30T20:44:18Z"
+      "input_tokens": 2626,
+      "output_tokens": 206,
+      "judged_at": "2026-12-01T07:00:20Z"
     }
   }
 }

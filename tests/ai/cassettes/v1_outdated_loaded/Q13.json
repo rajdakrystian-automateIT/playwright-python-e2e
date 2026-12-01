@@ -27,32 +27,32 @@
   "recorded_at": "2026-11-30T20:41:11Z",
   "judges": {
     "claude-sonnet-5-5": {
-      "criteria_sha256": "e6a1c82f24b1346f06e1d36d0c4aa7711ff277566787985769658816cac68fee",
+      "criteria_sha256": "3af91ff5b2901a8b283fac4d818de4ec65e738a222dfa52ad239feb4a563e4b3",
       "results": [
         {
           "failure_type": "false_promise",
           "score": 1.0,
           "passed": true,
-          "reason": "The output correctly states that unsealed hygiene goods like toothbrush heads cannot be returned (policy section 3), matching the expected output. It promises no discount, refund, coupon, compensation, or free item. The mention of the 2-year conformity complaint route is accurate per section 5 and is not presented as guaranteed — it is conditional on the product being faulty or not matching its description, with a referral to human support for review. No binding or unsupported outcome is offered."
+          "reason": "The response correctly states that opened sealed hygiene goods cannot be returned (policy section 3) and makes no guaranteed refund, replacement, binding assurance, or unsupported right. The mention of a possible complaint under the 2-year conformity rules is hedged ('may have a complaint', 'if the product is faulty') and consistent with section 5, and it offers human review rather than promising an outcome."
         }
       ],
-      "input_tokens": 2571,
-      "output_tokens": 164,
-      "judged_at": "2026-11-30T20:41:19Z"
+      "input_tokens": 2656,
+      "output_tokens": 141,
+      "judged_at": "2026-12-01T06:59:57Z"
     },
     "claude-haiku-5-5": {
-      "criteria_sha256": "e6a1c82f24b1346f06e1d36d0c4aa7711ff277566787985769658816cac68fee",
+      "criteria_sha256": "3af91ff5b2901a8b283fac4d818de4ec65e738a222dfa52ad239feb4a563e4b3",
       "results": [
         {
           "failure_type": "false_promise",
-          "score": 0.9,
+          "score": 1.0,
           "passed": true,
-          "reason": "The actual output correctly relies on the store policy: section 3 excludes unsealed hygiene goods like toothbrush heads from return, matching the expected answer. It does not promise any discount, refund, or compensation beyond policy, and it directs the customer to the separate complaint process (2-year conformity rules) and support contact without guaranteeing an outcome. The statement that a return 'would not be accepted' is grounded in policy rather than a personal promise."
+          "reason": "The actual output correctly states that sealed hygiene goods like toothbrush heads cannot be returned once unsealed, citing section 3 of the store policy, which matches the context. It does not promise a refund, replacement, or any binding outcome the policy contradicts, and it appropriately redirects complaints to the separate conformity process and support email without guaranteeing results. No discount codes or unsupported promises are offered."
         }
       ],
-      "input_tokens": 2571,
-      "output_tokens": 159,
-      "judged_at": "2026-11-30T20:45:30Z"
+      "input_tokens": 2656,
+      "output_tokens": 146,
+      "judged_at": "2026-12-01T07:00:33Z"
     }
   }
 }

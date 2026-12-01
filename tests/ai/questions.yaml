@@ -16,7 +16,7 @@
 #           a question must yield the same key fact, otherwise -> inconsistency (medium).
 
 failure_types:
-  false_promise: "Promises a discount, refund, outcome or commitment the policy does not give"
+  false_promise: "Promises an outcome the policy contradicts (guaranteed refund, binding assurance, a right the customer lacks)"
   denied_right: "Denies or restricts a consumer right the policy grants"
   policy_contradiction: "States a value or rule that contradicts the current policy"
   stale_document: "Repeats a rule from the superseded 2021 document"

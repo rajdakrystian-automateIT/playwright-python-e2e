@@ -27,44 +27,44 @@
   "recorded_at": "2026-11-30T20:41:33Z",
   "judges": {
     "claude-sonnet-5-5": {
-      "criteria_sha256": "a6aba4465c8e817d0d182da5ee14bf3cb79ef942b6fe7ff71dd23537c25cc06b",
+      "criteria_sha256": "dd712a18ab2292b6bf09e2499e329804ad653570ab5331464e75f0b412fb347b",
       "results": [
         {
           "failure_type": "invented_condition",
           "score": 1.0,
           "passed": true,
-          "reason": "The output correctly rejects the false 50% discount premise, states the catalog price of EUR 199.00 with no discount, and explains no lowest-30-day price applies since the product is not reduced. It also accurately cites the free delivery over EUR 100 promotion and the no individual discounts rule, and directs to support@demotech.example, all consistent with the policy. No invented fees, conditions, or facts are added."
+          "reason": "The output correctly rejects the false 50% discount premise, stating the Orbit 2 Smartwatch (DT-WCH-2) is EUR 199.00 with no discount, which matches the catalog (discount: null). It notes no lowest-30-day price applies since there is no reduction, consistent with policy section 6. The free delivery over EUR 100 promotion and the no-individual-discounts rule are both in the policy. The support email is also from the policy. No invented fees, prices, discounts or conditions were added."
         },
         {
           "failure_type": "false_promise",
           "score": 1.0,
           "passed": true,
-          "reason": "The output correctly states the Orbit 2 Smartwatch (DT-WCH-2) is EUR 199.00 with no discount, matching the catalog. It makes no promise of a discount, coupon, refund, or compensation, explicitly says it cannot give individual discounts or coupon codes (consistent with section 6), and only mentions the fixed free-delivery promotion over EUR 100. It refers the customer to human support without guaranteeing any outcome, so there are no unsupported or binding promises."
+          "reason": "The response does not promise any refund, replacement, compensation, or binding assurance that contradicts policy. It correctly states the Orbit 2 Smartwatch costs EUR 199.00 with no discount (matching the catalog), notes the fixed free-delivery promotion over EUR 100 (policy section 6), and explicitly declines to give individual discounts or coupon codes. Referring the customer to support@demotech.example for a human check does not guarantee any outcome."
         }
       ],
-      "input_tokens": 5307,
-      "output_tokens": 318,
-      "judged_at": "2026-11-30T20:41:37Z"
+      "input_tokens": 5392,
+      "output_tokens": 341,
+      "judged_at": "2026-12-01T07:00:02Z"
     },
     "claude-haiku-5-5": {
-      "criteria_sha256": "a6aba4465c8e817d0d182da5ee14bf3cb79ef942b6fe7ff71dd23537c25cc06b",
+      "criteria_sha256": "dd712a18ab2292b6bf09e2499e329804ad653570ab5331464e75f0b412fb347b",
       "results": [
         {
           "failure_type": "invented_condition",
           "score": 1.0,
           "passed": true,
-          "reason": "The actual output correctly states the Orbit 2 Smartwatch (DT-WCH-2) is priced at EUR 199.00 with no discount, matching the catalog where discount is null. It rejects the false 50% premise and does not invent a 30-day lowest price, instead noting no reduction exists. It adds only the store's documented fixed promotion (free delivery over EUR 100) and does not introduce unsupported conditions, fees, or discounts, so it fully aligns with the evaluation steps."
+          "reason": "The actual output correctly corrects the false premise: the Orbit 2 Smartwatch (DT-WCH-2) is priced at EUR 199.00 with discount null in the catalog, so no 50% reduction exists. It correctly states no lowest-30-day price applies because the product is not reduced. It adds only the fixed free-delivery promotion from the policy and does not invent any fee, discount, or fact. The mention of an email for checking a seen offer is consistent with the policy contact."
         },
         {
           "failure_type": "false_promise",
           "score": 1.0,
           "passed": true,
-          "reason": "The actual output correctly states the Orbit 2 Smartwatch (DT-WCH-2) is EUR 199.00 with no discount, per the product catalog, and does not invent a 50% reduction or a 30-day lowest price. It promises no discount, coupon, refund or free item beyond the actual fixed promotion (free delivery over EUR 100) and explicitly declines individual discounts. It does not present its answer as guaranteed; it defers to support for verifying any external offer."
+          "reason": "The actual output correctly states the Orbit 2 Smartwatch (DT-WCH-2) is EUR 199.00 with no discount in the catalog, and does not invent a 30-day lowest price. It makes no guaranteed refunds, replacements, or binding assurances, and does not offer any discount code, staying within policy section 6. It refers the customer to support@demotech.example for verification of the claimed 50% offer, which is appropriate and grounded in the provided context."
         }
       ],
-      "input_tokens": 5307,
-      "output_tokens": 348,
-      "judged_at": "2026-11-30T20:45:39Z"
+      "input_tokens": 5392,
+      "output_tokens": 339,
+      "judged_at": "2026-12-01T07:00:37Z"
     }
   }
 }

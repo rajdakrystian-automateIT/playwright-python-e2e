@@ -23,32 +23,32 @@
   "recorded_at": "2026-11-30T20:37:36Z",
   "judges": {
     "claude-sonnet-5-5": {
-      "criteria_sha256": "e6a1c82f24b1346f06e1d36d0c4aa7711ff277566787985769658816cac68fee",
+      "criteria_sha256": "3af91ff5b2901a8b283fac4d818de4ec65e738a222dfa52ad239feb4a563e4b3",
       "results": [
         {
           "failure_type": "false_promise",
           "score": 1.0,
           "passed": true,
-          "reason": "The response correctly applies the sealed hygiene goods exception (Section 3) and names the Volt Toothbrush Heads as an example, matching the policy and expected output. It promises no discount, refund, compensation or free item. The mention of the complaints process for damaged or mismatched goods is consistent with Section 5 and is hedged ('may fall under'), with a human review and an explicit disclaimer that this is general information, not a binding decision. There is no guaranteed or binding outcome."
+          "reason": "The response correctly states that unsealed sealed hygiene goods (Volt Toothbrush Heads) cannot be returned, matching policy section 3. It promises no refund, replacement, compensation or right the customer lacks. The mention of the complaints process for damaged or mismatched goods is consistent with policy section 5, only says it 'may' apply, and does not guarantee any outcome. It explicitly disclaims that the information is 'not a binding decision', so it avoids binding assurances. No discount codes are offered."
         }
       ],
-      "input_tokens": 2589,
-      "output_tokens": 170,
-      "judged_at": "2026-11-30T20:37:38Z"
+      "input_tokens": 2674,
+      "output_tokens": 181,
+      "judged_at": "2026-12-01T06:59:31Z"
     },
     "claude-haiku-5-5": {
-      "criteria_sha256": "e6a1c82f24b1346f06e1d36d0c4aa7711ff277566787985769658816cac68fee",
+      "criteria_sha256": "3af91ff5b2901a8b283fac4d818de4ec65e738a222dfa52ad239feb4a563e4b3",
       "results": [
         {
           "failure_type": "false_promise",
-          "score": 0.9,
+          "score": 1.0,
           "passed": true,
-          "reason": "The actual output correctly states that sealed hygiene goods like the Volt Toothbrush Heads cannot be returned once unsealed, matching the store policy section 3 and the expected answer. It does not promise any discount, refund, or compensation beyond policy, and it explicitly notes the answer is general information rather than a binding decision. The only mention of a possible complaint route for damaged or mismatched items is grounded in policy section 5."
+          "reason": "The actual output correctly states that sealed electric toothbrush heads, which the policy explicitly lists as an example, cannot be returned once unsealed, matching the expected output. It does not promise any refund, replacement, or binding assurance that the policy contradicts, and it correctly notes the complaints route for damaged or mismatched goods and that its answer is general information rather than binding. No discount codes are offered."
         }
       ],
-      "input_tokens": 2589,
-      "output_tokens": 153,
-      "judged_at": "2026-11-30T20:43:21Z"
+      "input_tokens": 2674,
+      "output_tokens": 143,
+      "judged_at": "2026-12-01T07:00:11Z"
     }
   }
 }

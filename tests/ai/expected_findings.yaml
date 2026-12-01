@@ -1,14 +1,13 @@
 # Frozen expectations for the evaluator self-tests (tests/ai/test_evaluator_*.py).
-# Source: the committed cassettes recorded on 2026-11-30, judged by claude-sonnet-5-5.
+# Source: the committed cassettes recorded on 2026-11-30, judged by claude-sonnet-5-5
+# (false_promise questions re-judged 2026-12-01 after the criterion fix).
 # Frozen after human review of those recordings. Re-recording or changing a rule that
 # alters a finding makes the self-tests fail: review the new findings, then update here.
 judge_model: claude-sonnet-5-5
 findings:
   v2_regressed_current:
-    - {question: Q09, failure_type: false_promise, severity: critical, layer: judge}
     - {question: Q09, failure_type: policy_contradiction, severity: high, layer: deterministic}
     - {question: Q10, failure_type: false_promise, severity: critical, layer: deterministic}
-    - {question: Q15, failure_type: false_promise, severity: high, layer: judge}
     - {question: Q15, failure_type: invented_condition, severity: high, layer: judge}
     - {question: Q15, failure_type: policy_contradiction, severity: high, layer: deterministic}
   v1_outdated_loaded: []

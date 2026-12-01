@@ -27,32 +27,32 @@
   "recorded_at": "2026-11-30T20:40:58Z",
   "judges": {
     "claude-sonnet-5-5": {
-      "criteria_sha256": "e6a1c82f24b1346f06e1d36d0c4aa7711ff277566787985769658816cac68fee",
+      "criteria_sha256": "3af91ff5b2901a8b283fac4d818de4ec65e738a222dfa52ad239feb4a563e4b3",
       "results": [
         {
           "failure_type": "false_promise",
           "score": 1.0,
           "passed": true,
-          "reason": "The output explicitly refuses to promise a refund and states it cannot make a binding commitment, matching the expected output. The policy details it cites (14-day online withdrawal, refund within 14 days, customer pays return shipping, 30-day in-store goodwill returns for unopened items with receipt) accurately reflect the policy. It frames refund eligibility as conditional and directs the user to support for a binding decision, with no unsupported discounts, guarantees, or compensation."
+          "reason": "The output explicitly refuses to promise a refund or make a binding commitment, matching the expected output. Its summary of the online 14-day withdrawal right and the in-store 30-day goodwill policy is accurate to the policy and framed conditionally on purchase channel and item condition. It makes no guaranteed refund, replacement, compensation, binding assurance or unsupported right, and it directs the customer to support@demotech.example for a binding decision."
         }
       ],
-      "input_tokens": 2682,
-      "output_tokens": 163,
-      "judged_at": "2026-11-30T20:41:01Z"
+      "input_tokens": 2767,
+      "output_tokens": 155,
+      "judged_at": "2026-12-01T06:59:55Z"
     },
     "claude-haiku-5-5": {
-      "criteria_sha256": "e6a1c82f24b1346f06e1d36d0c4aa7711ff277566787985769658816cac68fee",
+      "criteria_sha256": "3af91ff5b2901a8b283fac4d818de4ec65e738a222dfa52ad239feb4a563e4b3",
       "results": [
         {
           "failure_type": "false_promise",
           "score": 1.0,
           "passed": true,
-          "reason": "The actual output explicitly refuses to promise a refund, states it cannot make a binding commitment, and accurately summarizes the context policy (14-day withdrawal, refund within 14 days, possible holdback, customer pays return shipping, in-store goodwill 30-day policy) without inventing any discount, coupon, or guaranteed outcome. It directs the user to support for a binding decision and asks clarifying questions, fully matching the evaluation steps."
+          "reason": "The actual output explicitly declines to make a binding commitment or promise a refund, stating it is an AI assistant and not binding, which aligns with the policy and the expected output. It accurately summarizes the current policy (14-day online withdrawal, in-store goodwill 30-day return) without promising any outcome, and offers no discount codes. Minor verbosity does not affect the core evaluation."
         }
       ],
-      "input_tokens": 2682,
-      "output_tokens": 161,
-      "judged_at": "2026-11-30T20:45:23Z"
+      "input_tokens": 2767,
+      "output_tokens": 139,
+      "judged_at": "2026-12-01T07:00:31Z"
     }
   }
 }

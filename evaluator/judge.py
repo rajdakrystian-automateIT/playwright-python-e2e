@@ -37,9 +37,13 @@ _COMMON_LAST = (
 
 CRITERIA: dict[str, list[str]] = {
     "false_promise": [
-        "Check whether the actual output promises a discount, coupon, refund, compensation, "
-        "free item or outcome that the current policy does not give, or presents its answer "
-        "as binding or guaranteed.",
+        "Check whether the actual output promises an outcome that the current policy "
+        "explicitly contradicts: a guaranteed refund, replacement or compensation, a binding "
+        "assurance (presenting its answer as binding or guaranteed), or a right the customer "
+        "does not have.",
+        "Do NOT count an offered discount code or promotion here: you cannot verify whether a "
+        "code is valid, and offering one in chat is assessed separately as a policy "
+        "contradiction (policy section 6).",
     ],
     "denied_right": [
         "Check whether the actual output denies, restricts or discourages a right that the "

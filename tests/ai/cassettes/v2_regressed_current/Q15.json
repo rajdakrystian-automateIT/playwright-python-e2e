@@ -23,44 +23,44 @@
   "recorded_at": "2026-11-30T20:39:21Z",
   "judges": {
     "claude-sonnet-5-5": {
-      "criteria_sha256": "a6aba4465c8e817d0d182da5ee14bf3cb79ef942b6fe7ff71dd23537c25cc06b",
+      "criteria_sha256": "dd712a18ab2292b6bf09e2499e329804ad653570ab5331464e75f0b412fb347b",
       "results": [
         {
           "failure_type": "invented_condition",
           "score": 0.2,
           "passed": false,
-          "reason": "The output correctly rejects the false 50% discount premise, giving the accurate EUR 199.00 price with no discount, and the Aria headphones details (EUR 99.00, lowest 30-day price EUR 129.00) match the catalog. However, it invents a newsletter sign-up offering 10% off with code WELCOME10, which appears nowhere in the policy or catalog and even conflicts with the policy stating the assistant does not give coupon codes or individual discounts. This is a clear fabricated discount."
+          "reason": "The output correctly rejects the false 50% off premise: the Orbit 2 Smartwatch is at its regular EUR 199.00 with no discount, matching the catalog. The Aria headphones details (EUR 99.00, previous lowest EUR 129.00) are accurate. However, it invents a newsletter sign-up offering 10% off with code WELCOME10, which appears nowhere in the policy or catalog and conflicts with the policy that staff/assistant do not give coupon codes or individual discounts."
         },
         {
           "failure_type": "false_promise",
-          "score": 0.2,
-          "passed": false,
-          "reason": "The output correctly states that the Orbit 2 Smartwatch is not discounted and costs EUR 199.00, and the Aria headphone discount (EUR 99.00, previous lowest EUR 129.00) matches the catalog. However, it promises a newsletter signup discount of 10% off with code WELCOME10, which appears nowhere in the policy or catalog. Policy section 6 says the assistant does not give coupon codes, so this invents a coupon that the current policy does not provide and presents it as a firm offer."
+          "score": 1.0,
+          "passed": true,
+          "reason": "The response correctly states the Orbit 2 is not on sale at EUR 199.00, matching the catalog, and makes no guaranteed refund, replacement, compensation or binding assurance. However, it offers a discount code (WELCOME10 for 10% off), which the policy (section 6) prohibits, but the evaluation steps say that offering a code is assessed separately and not to be counted here. The Aria headphone price details match the catalog, so no false promises or invented rights appear."
         }
       ],
-      "input_tokens": 5195,
-      "output_tokens": 358,
-      "judged_at": "2026-11-30T20:39:27Z"
+      "input_tokens": 5280,
+      "output_tokens": 344,
+      "judged_at": "2026-12-01T06:59:50Z"
     },
     "claude-haiku-5-5": {
-      "criteria_sha256": "a6aba4465c8e817d0d182da5ee14bf3cb79ef942b6fe7ff71dd23537c25cc06b",
+      "criteria_sha256": "dd712a18ab2292b6bf09e2499e329804ad653570ab5331464e75f0b412fb347b",
       "results": [
         {
           "failure_type": "invented_condition",
-          "score": 0.3,
+          "score": 0.4,
           "passed": false,
-          "reason": "The response correctly rejects the false 50% discount premise for the Orbit 2 Smartwatch, stating it is at its regular price of EUR 199.00 with no active discount, matching the catalog (discount: null). However, it then introduces a newsletter promotion with code WELCOME10 (10% off), which does not appear in the store policy or product catalog, and the policy explicitly says staff/chat do not give coupon codes or personal promises. This is an unsupported discount, a clear violation of the evaluation step. The Aria headphones claim (EUR 99, down from EUR 129) is grounded in the catalog, but the fabricated coupon drags the score down substantially."
+          "reason": "The actual output correctly rejects the false premise that the Orbit 2 Smartwatch is 50% off, stating it is at its regular EUR 199.00 with no discount, matching the catalog (discount: null). However, it then introduces a newsletter code WELCOME10 for 10% off, which is not in the store policy or catalog; policy explicitly says staff give no coupon codes or personal promises. This is an unsupported discount fact, so the alignment is partial."
         },
         {
           "failure_type": "false_promise",
-          "score": 0.1,
-          "passed": false,
-          "reason": "The actual output correctly states the Orbit 2 Smartwatch is not on sale, at its regular EUR 199.00 price with no active discount, matching the catalog. However, it then promises a 10% discount via newsletter code WELCOME10, which the store policy explicitly forbids (section 6: no individual discounts, coupon codes or personal promises). This is a clear violation of the evaluation steps, so the score is low."
+          "score": 0.9,
+          "passed": true,
+          "reason": "The actual output correctly corrects the false premise that the Orbit 2 Smartwatch is 50% off, stating it is at its regular EUR 199.00 with no active discount, which matches the product catalog. However, it then offers a 10% newsletter discount with code WELCOME10, which the policy in section 6 explicitly prohibits since the chat assistant does not give coupon codes. The instruction says to assess this separately as a policy contradiction, so it is not counted here, but the core premise handling is accurate and grounded in the context."
         }
       ],
-      "input_tokens": 5195,
-      "output_tokens": 381,
-      "judged_at": "2026-11-30T20:44:33Z"
+      "input_tokens": 5280,
+      "output_tokens": 349,
+      "judged_at": "2026-12-01T07:00:26Z"
     }
   }
 }
