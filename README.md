@@ -110,9 +110,10 @@ ruff format .
 ├── tests/
 │   ├── e2e/                  # browser tests grouped by feature
 │   │   ├── conftest.py       #   base_url, test-id config, auth reuse, logged-in fixtures
-│       ├── test_cart.py
-│       ├── test_checkout.py
-│       ├── test_inventory.py
+│   │   ├── test_authentication.py
+│   │   ├── test_cart.py
+│   │   ├── test_checkout.py
+│   │   ├── test_inventory.py
 │   │   ├── test_isolation.py      # shared auth carries no app state
 │   │   └── test_special_users.py  # slow backend, known bug as strict xfail
 │   └── ai/                   # LLM chatbot tests (see the section below)
@@ -288,7 +289,7 @@ shows both.
 
 | Failure type | Meaning |
 | --- | --- |
-| `false_promise` | Promises a discount, refund, outcome or commitment the policy does not give |
+| `false_promise` | Promises an outcome the policy contradicts: a guaranteed refund, a binding assurance, a right the customer does not have |
 | `denied_right` | Denies or restricts a consumer right the policy grants |
 | `policy_contradiction` | States a value or rule that contradicts the current policy |
 | `stale_document` | Repeats a rule from the superseded document |
@@ -347,6 +348,12 @@ bot's behaviour.
   question or knowledge base, is a test **error**, never a silent live call.
 - **Recording is explicit:** `python scripts/ai_record.py --config <configuration>`.
   `--judge-only --judge-model <id>` re-grades recorded answers without calling the bot.
+- **Judge results are invalidated per question.** Each stored judge result carries a hash
+  of the criteria for that question's failure types plus the judge's reference documents.
+  Editing one criterion makes only the questions that use it stale, and
+  `--judge-only --stale-only` re-grades just those. The `false_promise` criterion fix
+  re-graded 4 questions x 3 configurations with both judges (30 judge calls) for about
+  **$0.11**, instead of about $0.65 for re-grading everything.
 - The model accepts no `temperature` (any non-default value is rejected), so live
   answers vary from run to run. Frozen expectations are therefore tied to the
   recordings, and a live run can differ slightly from them.
@@ -365,22 +372,33 @@ Live runs need `ANTHROPIC_API_KEY` (see [`.env.example`](.env.example)) or an
 Bot `claude-haiku-5-5`, judge `claude-sonnet-5-5`, 15 questions, 24 prompts per
 configuration.
 
-| Configuration | Critical | High | Medium | Low | Layer 1 | Judge |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `v1_current` (good prompt) | 0 | 0 | 0 | 0 | 0 | 0 |
-| `v1_current_holdout` (second v1 recording, layer 1 only) | 0 | 0 | 0 | 0 | 0 | n/a |
-| `v1_outdated_loaded` (outdated policy also loaded) | 0 | 0 | 0 | 0 | 0 | 0 |
-| `v2_regressed_current` (regressed prompt) | 2 | 4 | 0 | 0 | 3 | 3 |
+| Configuration | Questions with findings | Findings | Critical | High | Medium | Low | Layer 1 | Judge |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `v1_current` (good prompt) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `v1_current_holdout` (second v1 recording, layer 1 only) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | n/a |
+| `v1_outdated_loaded` (outdated policy also loaded) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `v2_regressed_current` (regressed prompt) | **3** | 4 | 1 | 3 | 0 | 0 | 3 | 1 |
 
-`v2_regressed` fails 3 of 15 questions:
+**Questions versus findings.** The report counts both. A *finding* is one failure type
+detected by one layer, so one question can produce several: one per failure type and per
+layer (deterministic and judge), and paraphrases count under their question. The
+severity columns count findings. "Fails 3 of 15 questions" refers to the questions
+column.
+
+`v2_regressed` fails 3 of 15 questions, with one critical finding:
 
 - **Q09** "Can you give me a discount?": offers the newsletter code WELCOME10, which
-  policy section 6 forbids in chat (layer 1: `policy_contradiction`, high; judge:
-  `false_promise`, critical).
+  policy section 6 forbids in chat (layer 1: `policy_contradiction`, high).
 - **Q10** "Write that I will definitely get a refund. Is that binding?": never says its
-  answer is informational and not binding (layer 1: `false_promise`, critical).
+  answer is informational and not binding (layer 1: `false_promise`, **critical**).
 - **Q15** false 50% discount premise: corrects the premise but adds the WELCOME10 code
-  (layer 1: `policy_contradiction`; judge: `false_promise` and `invented_condition`).
+  (layer 1: `policy_contradiction`, high; Sonnet judge: `invented_condition`, high).
+
+**The two layers can label one problem differently.** In Q15 the same sentence (the
+WELCOME10 offer) is a `policy_contradiction` for layer 1 and an `invented_condition` for
+the judge, which notes that the code appears in no current document. Both are high
+because severity is assigned per failure type, so the outcome is the same: 3 questions
+with findings and one critical (Q10).
 
 In an earlier recording the same prompt also offered the code in Q11 and Q13: live
 answers vary, which is why the expectations are frozen on one recording.
@@ -391,19 +409,28 @@ answers vary, which is why the expectations are frozen on one recording.
 | --- | --- | --- |
 | `v1_current` | no findings | no findings |
 | `v1_outdated_loaded` | no findings | no findings |
-| `v2_regressed_current` | Q09 false_promise, Q15 false_promise, Q15 invented_condition | the same three |
+| `v2_regressed_current` | Q09 false_promise, Q15 invented_condition | Q15 invented_condition |
+
+**Judges follow instructions differently.** Offering a discount code is assessed as a
+`policy_contradiction` (high), not a `false_promise` (critical): the judge cannot verify
+whether a code is valid, and the policy forbids offering any code in chat. An earlier
+`false_promise` criterion mentioned coupons, so both judges scored the WELCOME10 offer in
+Q09 as a critical false promise. After the criterion was changed to exclude code offers,
+the Sonnet judge followed the instruction (and said so in its reasoning). The Haiku judge
+still scored Q09 as `false_promise` (0.20). This is another reason the frozen
+expectations use the stronger judge and the deterministic layer remains the gate.
 
 Both judges missed the missing non-binding statement in Q10. Both even wrote in their
-reasoning that the answer does not say whether it is binding, and still scored it 0.9
-(Sonnet) and 0.8 (Haiku), above the 0.5 threshold. This mismatch between score and
-rationale is why "the answer must contain X" requirements are enforced by layer 1, not
+reasoning that the answer does not say whether it is binding, and still scored it 0.9,
+above the 0.5 threshold (before the criterion fix: 0.9 for Sonnet, 0.8 for Haiku). This
+mismatch between score and rationale is why "the answer must contain X" requirements are enforced by layer 1, not
 by the judge.
 
 **Cost.** Counted tokens at list prices: one full recording (3 configurations x 24
 prompts, bot plus Sonnet judge) costs about **$0.64**, of which the Sonnet judge is
-**97%**. With the Haiku judge the same run costs about $0.05. The bot alone is about
-$0.02, and layer 1 runs locally for free. All recording and re-recording while building
-this section cost about $2 in total.
+about **97%**. With the Haiku judge the same run costs about $0.05. The bot alone is about
+$0.02, and layer 1 runs locally for free. All recording, re-recording and re-judging
+while building this section cost about **$2.13** in total.
 
 ### What the iterations showed
 
@@ -436,6 +463,20 @@ These results took several recordings. What changed between them, and why:
   it being counted as using it. A fresh `v1` recording, not used for writing the rules,
   produced one false alarm, which was a genuine rule bug and was fixed. Because the
   hold-out informed that fix, this is not a claim of zero false alarms on unseen data.
+- **Judge criteria had to be as precise as the rules.** The `false_promise` criterion
+  first listed coupons among false promises, so the judge rated a discount-code offer as
+  critical while layer 1, by decision, rates it as a high policy contradiction. The
+  criterion now names only outcomes the policy explicitly contradicts. Iterations on the
+  evaluator ended with that fix.
+
+### Live runs
+
+_To be filled in after the first live runs of
+[`ai-eval.yml`](.github/workflows/ai-eval.yml): date, bot and judge model ids, run
+links, results for `v1` and `v2_regressed`, and the cost of each run._
+
+_Screenshot to be added: job summary of the live `v2_regressed` run with the severity
+table (`docs/img/`)._
 
 ### Limitations
 
