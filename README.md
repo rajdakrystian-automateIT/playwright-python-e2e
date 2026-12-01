@@ -2,8 +2,25 @@
 
 [![E2E tests](https://github.com/rajdakrystian-automateIT/playwright-python-e2e/actions/workflows/e2e.yml/badge.svg)](https://github.com/rajdakrystian-automateIT/playwright-python-e2e/actions/workflows/e2e.yml)
 
-**Parallel execution cut suite time by 41% on both browsers**, measured over 20 local runs
-with 0 failures:
+- **E2E:** running in parallel cut the median suite time by **41%** on Chromium and
+  Firefox (20 measured runs, 0 failures).
+- **Stability:** the nightly run on 2026-12-01 passed **120 of 120** test executions with
+  no retries (12 tests x 5 runs x 2 browsers); the known app bug stayed a strict `xfail`.
+- **LLM chatbot:** the evaluator catches a plausible regressed prompt (**3 of 15**
+  questions fail on the recording, 4 in a live run) while the good prompt passes all.
+
+Details: [E2E test suite](#e2e-test-suite) · [Testing an LLM customer-service bot](#testing-an-llm-customer-service-bot)
+
+## E2E test suite
+
+This repository is a production-style end-to-end test suite for
+[SauceDemo](https://www.saucedemo.com), a public demo shop built for automation practice.
+It covers login, the cart, checkout, sorting and logout, plus demo accounts with a slow
+backend and with a known UI bug. It uses a Page Object Model, `data-test` based locators,
+one-time authentication shared as a session cookie only, and no fixed waits anywhere.
+Every run produces a self-contained HTML report. Failures keep a trace, a screenshot and
+a video. CI runs the suite in parallel on Chromium and Firefox, publishes reports as build
+artifacts and writes a per-browser job summary.
 
 | Browser (13 tests) | Serial, median of 5 | Parallel `-n 2`, median of 5 | Change |
 | --- | ---: | ---: | ---: |
@@ -19,18 +36,6 @@ Raw per-run data and method: [`docs/metrics/`](docs/metrics/). Measured on a 4-c
   A per-test pass rate goes to the job summary and to a CSV artifact.
 - **Known bugs are pinned, not skipped.** A real bug in the demo app is a strict `xfail`,
   so the build turns red the day it is fixed and the marker has to be removed.
-- **An LLM chatbot tested against its written policy:** a plausible prompt regression
-  fails 3 of 15 questions while the good prompt passes all, replayed in CI at no cost.
-  See [Testing an LLM customer-service bot](#testing-an-llm-customer-service-bot).
-
-This repository is a production-style end-to-end test suite for
-[SauceDemo](https://www.saucedemo.com), a public demo shop built for automation practice.
-It covers login, the cart, checkout, sorting and logout, plus demo accounts with a slow
-backend and with a known UI bug. It uses a Page Object Model, `data-test` based locators,
-one-time authentication shared as a session cookie only, and no fixed waits anywhere.
-Every run produces a self-contained HTML report. Failures keep a trace, a screenshot and
-a video. CI runs the suite in parallel on Chromium and Firefox, publishes reports as build
-artifacts and writes a per-browser job summary.
 
 ## Running locally
 
@@ -241,10 +246,11 @@ nightly at 03:17 UTC, and on manual dispatch.
   `pass-rate-<browser>.csv`. The plan was 10 repetitions. 5 is enough to show a test that
   fails intermittently, and it halves the load on a shared public demo site
   (130 instead of 260 test executions per night).
-- **Chatbot tests (`ai-replay` job)** run on every push from the committed cassettes: no
+- **Chatbot tests** (job `ai-replay`, shown as "ai chatbot (replay)") run on every push from the committed cassettes: no
   secret, no API cost, deterministic, so they also run on forks. The job summary gets
   the severity report.
-- **Live chatbot eval** ([`ai-eval.yml`](.github/workflows/ai-eval.yml)) is manual only
+- **Live chatbot eval** ([`ai-eval.yml`](.github/workflows/ai-eval.yml), shown in Actions as
+  "AI chatbot eval (live)") is manual only
   (`workflow_dispatch` with `prompt_version` and `load_outdated`). It uses the
   `ANTHROPIC_API_KEY` secret, never runs on push and does not affect the badge.
 - Superseded runs on the same branch are cancelled. There is no load or stress testing.
