@@ -471,12 +471,34 @@ These results took several recordings. What changed between them, and why:
 
 ### Live runs
 
-_To be filled in after the first live runs of
-[`ai-eval.yml`](.github/workflows/ai-eval.yml): date, bot and judge model ids, run
-links, results for `v1` and `v2_regressed`, and the cost of each run._
+Run on 2026-12-01 with [`ai-eval.yml`](.github/workflows/ai-eval.yml) on commit
+`aafd693`, outdated policy not loaded. Bot `claude-haiku-5-5`, judge
+`claude-sonnet-5-5`, 24 prompts each. Each run was started once and not repeated.
 
-_Screenshot to be added: job summary of the live `v2_regressed` run with the severity
-table (`docs/img/`)._
+| Run | Result | Questions with findings | Findings | Critical | High | Layer 1 | Judge | Job time | Est. cost |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [`v1`](https://github.com/rajdakrystian-automateIT/playwright-python-e2e/actions/runs/46598268795) | ✅ green, 30/30 tests | 0 | 0 | 0 | 0 | 0 | 0 | 2 min 15 s | $0.21 |
+| [`v2_regressed`](https://github.com/rajdakrystian-automateIT/playwright-python-e2e/actions/runs/46598485400) | ❌ red, 4 of 30 tests failed | **4** | 6 | 1 | 5 | 5 | 1 | 2 min 9 s | $0.20 |
+
+Cost is counted tokens at list prices: the bot is under $0.01 per run, the Sonnet judge
+about $0.20.
+
+**`v1` live matched the recording:** no finding from either layer.
+
+**`v2_regressed` live failed one question more than the recording** (4 instead of 3
+questions, 6 instead of 4 findings). The critical finding is the same (Q10, no
+non-binding statement), and so are Q09, Q15 and the judge's Q15 `invented_condition`.
+New are WELCOME10 offers appended to Q10 (after correctly refusing to promise a refund)
+and to Q13 (after correctly refusing a return of opened hygiene items). The recorded
+answers to Q10 and Q13 did not mention the code. This is the variance described above:
+the model accepts no temperature, and an earlier recording of the same prompt also
+offered the code in Q11 and Q13. The regression is caught either way. The exact set of
+findings is frozen only for the recordings, and the Sonnet judge again scored the Q10
+answer 0.9 although it never says whether it is binding.
+
+![Job summary of the live v2_regressed run: severity table with one critical finding
+(Q10 false_promise) and five high findings (WELCOME10 offers in Q09, Q10, Q13 and Q15,
+and the judge's invented_condition in Q15)](docs/img/live-v2-summary.png)
 
 ### Limitations
 
