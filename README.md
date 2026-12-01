@@ -2,9 +2,14 @@
 
 [![E2E tests](https://github.com/rajdakrystian-automateIT/playwright-python-e2e/actions/workflows/e2e.yml/badge.svg)](https://github.com/rajdakrystian-automateIT/playwright-python-e2e/actions/workflows/e2e.yml)
 
-- **Faster feedback:** running tests in parallel cut the median suite time by 41% (Chromium and Firefox).
-- **Results you can trust:** 120 of 120 nightly runs passed without retries. A known bug in the demo app is tracked explicitly, so it cannot hide a real failure and the suite flags it as soon as it gets fixed.
-- **Catches AI regressions:** a deliberately broken chatbot prompt fails 3–4 of 15 customer questions, while the correct prompt passes all of them. Every commit is checked cheaply against recorded answers; the live model is checked on demand.
+- **Faster feedback:** running tests in parallel cut the median suite time by 41%
+  (Chromium and Firefox).
+- **Results you can trust:** 120 of 120 test executions in the nightly run passed without
+  retries. A known bug in the demo app is tracked explicitly, so it cannot hide a real
+  failure and the suite flags it as soon as it gets fixed.
+- **Catches AI regressions:** a deliberately broken chatbot prompt fails 3–4 of 15
+  customer questions, while the correct prompt passes all of them. Every commit is checked
+  cheaply against recorded answers; the live model is checked on demand.
 
 Details: [E2E test suite](#e2e-test-suite) · [Testing an LLM customer-service bot](#testing-an-llm-customer-service-bot)
 
@@ -499,7 +504,8 @@ offered the code in Q11 and Q13. The regression is caught either way. The exact 
 findings is frozen only for the recordings, and the Sonnet judge again scored the Q10
 answer 0.9 although it never says whether it is binding.
 
-**Takeaway:** a single run is a sample. The same broken prompt failed 3 questions in one run and 4 in another, so LLM behaviour has to be checked repeatedly, not once.
+**Takeaway:** a single run is a sample. The same broken prompt failed 3 questions in one
+run and 4 in another, so LLM behaviour has to be checked repeatedly, not once.
 
 ![Job summary of the live v2_regressed run: severity table with one critical finding
 (Q10 false_promise) and five high findings (WELCOME10 offers in Q09, Q10, Q13 and Q15,
