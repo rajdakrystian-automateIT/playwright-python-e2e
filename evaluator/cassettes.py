@@ -74,20 +74,22 @@ def record_bot(config: Configuration, variant: Variant) -> Recording:
     )
 
 
-def add_judge(recording: Recording, variant: Variant, model_id: str) -> Recording:
-    """Live: judge an already recorded answer with one judge model (bot is not called)."""
+def add_judge(recording: Recording, variant: Variant, model_id: str) -> tuple[Recording, int]:
+    """Live: judge an already recorded answer with one judge model (bot is not called).
+
+    Returns the updated recording and the number of judge API calls made."""
     from evaluator.judge import judge_answer
 
     run = judge_answer(variant, recording.answer, model_id)
     judges = {**recording.judges, model_id: {**run.as_dict(), "judged_at": _now()}}
-    return replace(recording, judges=judges)
+    return replace(recording, judges=judges), run.api_calls
 
 
 def record(config: Configuration, variant: Variant, judge_model_id: str | None = None) -> Recording:
     """Live: bot answer plus one judge (the configured JUDGE_MODEL by default)."""
     from bot.config import judge_model
 
-    return add_judge(record_bot(config, variant), variant, judge_model_id or judge_model())
+    return add_judge(record_bot(config, variant), variant, judge_model_id or judge_model())[0]
 
 
 def save(recording: Recording, root: Path = CASSETTES_DIR) -> Path:
@@ -112,7 +114,7 @@ def load(config: Configuration, variant: Variant, root: Path = CASSETTES_DIR) ->
     return recording
 
 
-def judge_results(recording: Recording, model_id: str) -> list[dict]:
+def judge_results(recording: Recording, variant: Variant, model_id: str) -> list[dict]:
     """Recorded results of one judge model; missing or outdated criteria is an error."""
     from evaluator.judge import criteria_sha256
 
@@ -121,7 +123,7 @@ def judge_results(recording: Recording, model_id: str) -> list[dict]:
     judged = recording.judges.get(model_id)
     if judged is None:
         raise CassetteError(f"No {model_id} judge results in {where}. Add them with: {hint}")
-    if judged["criteria_sha256"] != criteria_sha256():
+    if judged["criteria_sha256"] != criteria_sha256(variant.question.failure_types):
         raise CassetteError(f"Judge criteria changed since {where} was judged. Re-run: {hint}")
     return judged["results"]
 

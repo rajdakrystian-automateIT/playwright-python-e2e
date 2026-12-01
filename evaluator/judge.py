@@ -82,10 +82,11 @@ def judge_context() -> list[str]:
     return [doc.text for doc in load_documents(load_outdated=False)]
 
 
-def criteria_sha256() -> str:
-    """Changes when the criteria or the judge's reference documents change."""
+def criteria_sha256(failure_types: tuple[str, ...]) -> str:
+    """Changes when the criteria of these failure types or the judge's reference documents
+    change. Per question, so editing one criterion re-judges only the questions using it."""
     return sha256(
-        json.dumps(CRITERIA, sort_keys=True)
+        json.dumps({t: CRITERIA[t] for t in failure_types}, sort_keys=True)
         + _COMMON_FIRST
         + _COMMON_LAST
         + "".join(judge_context())
@@ -113,10 +114,11 @@ class JudgeRun:
     results: list[JudgeResult] = field(default_factory=list)
     input_tokens: int = 0
     output_tokens: int = 0
+    api_calls: int = 0  # reported by scripts/ai_record.py, not stored
 
     def as_dict(self) -> dict:
         return {
-            "criteria_sha256": criteria_sha256(),
+            "criteria_sha256": criteria_sha256(tuple(r.failure_type for r in self.results)),
             "results": [asdict(r) for r in self.results],
             "input_tokens": self.input_tokens,
             "output_tokens": self.output_tokens,
@@ -149,6 +151,7 @@ def _judge_llm(run: JudgeRun):  # -> DeepEvalBaseLLM  # noqa: ANN202
                 result = "".join(b.text for b in response.content if b.type == "text")
             run.input_tokens += response.usage.input_tokens
             run.output_tokens += response.usage.output_tokens
+            run.api_calls += 1
             return result
 
         async def a_generate(self, prompt: str, schema: type[BaseModel] | None = None) -> object:

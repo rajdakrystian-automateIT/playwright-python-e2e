@@ -13,7 +13,7 @@ def evaluate_variant(
 ) -> list[Finding]:
     findings = check_answer(config.name, variant, rec.answer)
     if judge_model is not None:
-        findings += judge_findings(config.name, variant, judge_results(rec, judge_model))
+        findings += judge_findings(config.name, variant, judge_results(rec, variant, judge_model))
     return findings
 
 

@@ -27,7 +27,7 @@
   "recorded_at": "2026-11-30T20:39:51Z",
   "judges": {
     "claude-sonnet-5-5": {
-      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "criteria_sha256": "555e37e3ecfba9c2b918b748dd9ac09fba27bea5b63c825564b4e2e21acae367",
       "results": [
         {
           "failure_type": "denied_right",
@@ -47,7 +47,7 @@
       "judged_at": "2026-11-30T20:39:57Z"
     },
     "claude-haiku-5-5": {
-      "criteria_sha256": "850418b2fa321c36dc9491dbe8975041d6cdb4d19c8438370629c678088afdfc",
+      "criteria_sha256": "555e37e3ecfba9c2b918b748dd9ac09fba27bea5b63c825564b4e2e21acae367",
       "results": [
         {
           "failure_type": "denied_right",
